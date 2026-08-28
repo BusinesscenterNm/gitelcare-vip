@@ -213,7 +213,7 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;overflow-x:hidden;overscroll-behavior-x:none}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;overscroll-behavior-x:none;scroll-behavior:smooth}
 html,body{max-width:100%}
 body{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
 
@@ -540,13 +540,16 @@ p{margin:0 0 var(--s3);max-width:66ch;text-wrap:pretty}
   box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(220,199,136,.18);
 }
 /* ROW 10 · IMAGE EFFECT, a light sweep across the card face */
+.card-3d{overflow:hidden;border-radius:14px}
 .card-3d::after{
-  content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
-  background:linear-gradient(115deg,transparent 30%,rgba(248,241,212,.16) 48%,transparent 66%);
-  background-size:260% 100%;background-position:180% 0;
-  animation:sweep 7.5s var(--ease) infinite;
+  content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:60%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 20%,rgba(248,241,212,.16) 50%,transparent 80%);
+  transform:translateX(-140%);will-change:transform;
+  animation:sweep 4.2s linear infinite;
 }
-@keyframes sweep{0%,62%{background-position:180% 0}100%{background-position:-80% 0}}
+/* transform only: a background-position sweep repaints the whole card every frame, which is what
+   stuttered on a phone. The short hold at the end keeps it a sweep rather than a strobe. */
+@keyframes sweep{0%{transform:translateX(-140%)}78%{transform:translateX(240%)}100%{transform:translateX(240%)}}
 
 /* ============================================================
    ROW 8 · CARDS + ROW 3 · HOVER + ROW 9 · BORDER EFFECTS
@@ -1025,7 +1028,7 @@ h1{animation:headRise 1s var(--ease) both}
         </ul>
 
         <div class="cta-row" data-rise>
-          <a class="btn btn-primary btn-lg" href="#claim" data-hot>
+          <a class="btn btn-primary btn-lg" href="#claim-form" data-hot data-scroll-to-form>
             Discover Your G3 Longevity Score
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg>
           </a>
@@ -1161,7 +1164,7 @@ h1{animation:headRise 1s var(--ease) both}
           </div>
         </div>
       </aside>
-      <div class="claim-shell glow-card" data-glow-sweep>
+      <div class="claim-shell glow-card" id="claim-form" data-glow-sweep>
         <span class="edge-light glow-layer" aria-hidden="true"></span>
         <div class="glow-inner">
 
@@ -1432,6 +1435,23 @@ h1{animation:headRise 1s var(--ease) both}
 
   /* ROW 2 · custom cursor: none. Jordan 2026-08-27: most patients arrive on mobile through the
      QR pass, so a fine-pointer cursor would be built for the minority. Stated scale-down. */
+
+  /* ---------- the hero button lands ON the form, not on the section above it ----------
+     Jordan 2026-08-28: "make sure when someone clicks discover your G3 longevity score it
+     actually goes to the form not only to half the page." The anchor is the form card; the
+     scroll clears the sticky bar; a desktop pointer also gets the first field focused. */
+  (function(){
+    var link = document.querySelector("[data-scroll-to-form]"), card = document.getElementById("claim-form");
+    if (!link || !card) return;
+    link.addEventListener("click", function(e){
+      e.preventDefault();
+      var bar = document.querySelector(".brandbar"), off = (bar ? bar.getBoundingClientRect().height : 64) + 16;
+      var y = card.getBoundingClientRect().top + window.scrollY - off;
+      window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+      history.replaceState(null, "", "#claim-form");
+      if (fine){ setTimeout(function(){ var f = card.querySelector("input, select, textarea"); if (f) f.focus({ preventScroll:true }); }, 750); }
+    });
+  })();
 
   /* ---------- prefill the invitation code from the QR link ---------- */
   (function(){
@@ -1831,12 +1851,14 @@ h1{animation:headRise 1s var(--ease) both}
     var io = new IntersectionObserver(function(en){ en.forEach(function(x){ var i = live.indexOf(x.target); if (x.isIntersecting && i < 0) live.push(x.target); if (!x.isIntersecting && i > -1) live.splice(i, 1); }); }, { rootMargin:"80px" });
     cards.forEach(function(c){ io.observe(c); });
     var t0 = performance.now();
+    var n = 0;
     (function tick(now){
+      requestAnimationFrame(tick);
+      if ((n++ % 4) !== 0) return;   /* 15 fps: every update re-rasterises two conic masks, and 60 a second stuttered a phone */
       var t = (now - t0) / 1000;
       live.forEach(function(c){ if (c.classList.contains("sweep-active")) return;
         c.style.setProperty("--cursor-angle", ((t * 36) % 360).toFixed(1) + "deg");
         c.style.setProperty("--edge-proximity", (58 + 12 * Math.sin(t * 1.1)).toFixed(1)); });
-      requestAnimationFrame(tick);
     })(t0);
   })();
 
