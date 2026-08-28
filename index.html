@@ -328,7 +328,7 @@ img{max-width:100%;height:auto;display:block}
 @media (max-width:640px){.grid{grid-template-columns:repeat(4,1fr);gap:var(--s3)}}
 
 section{position:relative;padding-block:var(--s8)}
-@media (max-width:640px){section{padding-block:var(--s7)}}
+@media (max-width:640px){section{padding-block:var(--s6)}.tagline{padding-block:var(--s4)}.rule-spark{margin-bottom:var(--s4)}}
 
 /* ============================================================
    TYPE
@@ -447,6 +447,7 @@ p{margin:0 0 var(--s3);max-width:66ch;text-wrap:pretty}
 
 .btn-lg{min-height:72px;padding:0 var(--s6);font-size:var(--t-lg);letter-spacing:.01em}
 @media (max-width:520px){.btn-lg{width:100%;padding:0 var(--s3);font-size:var(--t-base)}}
+@media (max-width:430px){.btn-lg{font-size:.95rem;padding:0 18px;min-height:64px}}
 
 .btn-ghost{
   background:transparent;color:var(--ink);border:1px solid var(--line-2);
@@ -477,7 +478,7 @@ p{margin:0 0 var(--s3);max-width:66ch;text-wrap:pretty}
              linear-gradient(180deg,rgba(7,7,7,.35) 0%,transparent 18%,transparent 78%,var(--ground) 100%)}
 @media (max-width:900px){
   .hero-scene::before{background-position:74% 30%;opacity:.42}
-  .hero-scene::after{background:linear-gradient(180deg,rgba(7,7,7,.74) 0%,rgba(7,7,7,.6) 55%,var(--ground) 100%)}
+  .hero-scene::after{background:linear-gradient(180deg,rgba(7,7,7,.82) 0%,rgba(7,7,7,.7) 50%,rgba(7,7,7,.6) 78%,var(--ground) 100%)}
 }
 #hero .grid{align-items:center}
 .hero-copy{grid-column:span 7}
@@ -494,7 +495,7 @@ p{margin:0 0 var(--s3);max-width:66ch;text-wrap:pretty}
 .hero-mark{width:78px;margin:0 0 var(--s4)}
 @media (max-width:640px){
   .hero-mark{display:none}          /* the sticky bar already carries the wordmark */
-  #hero{padding-block:var(--s5) var(--s7)}
+  #hero{padding-block:var(--s5) var(--s6)}
   #hero .lede{font-size:var(--t-base);line-height:1.55}
   .cta-row{margin-top:var(--s4)}
 }
@@ -507,6 +508,7 @@ p{margin:0 0 var(--s3);max-width:66ch;text-wrap:pretty}
 }
 .proof li{display:flex;align-items:center;gap:8px}
 .proof svg{width:15px;height:15px;fill:var(--gold-bright);flex:none}
+@media (max-width:430px){.proof{display:grid;grid-template-columns:1fr;gap:8px}}
 
 .cta-row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s5)}
 .cta-note{font-size:var(--t-sm);color:var(--ink-4);margin:var(--s3) 0 0}
@@ -569,9 +571,17 @@ p{margin:0 0 var(--s3);max-width:66ch;text-wrap:pretty}
 /* The four source icons have different aspect ratios (300/362/236/272 tall at 260 wide),
    so height:auto gave every card a different baseline and the headings stepped down the
    row. A fixed-height box bottom-aligns them so all four headings sit on one line. */
-.inc-ico{height:72px;display:flex;align-items:flex-end;margin-bottom:var(--s3)}
-.inc-ico img{height:100%;width:auto;max-width:76px;object-fit:contain;object-position:left bottom}
-.inc-card h3{margin-bottom:12px}
+.inc-ico{height:64px;width:64px;display:grid;place-items:center;margin-bottom:var(--s3)}
+.inc-ico img{max-height:60px;max-width:60px;width:auto;height:auto;object-fit:contain}
+@media (max-width:640px){
+  /* a phone reads the card as one row: icon, then the words, no empty box above the heading */
+  .inc-card{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:start;padding:20px 18px}
+  .inc-ico{height:52px;width:52px;margin:2px 0 0;grid-row:span 2}
+  .inc-ico img{max-height:48px;max-width:48px}
+  .inc-card h3{margin-bottom:6px;font-size:var(--t-lg)}
+  .inc-grid{gap:12px}
+}
+.inc-card h3{margin-bottom:12px;text-wrap:balance}
 .inc-card p{font-size:var(--t-sm);color:var(--ink-3);margin:0}
 
 /* ============================================================
@@ -579,6 +589,7 @@ p{margin:0 0 var(--s3);max-width:66ch;text-wrap:pretty}
    ============================================================ */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);list-style:none;padding:0;margin:0}
 @media (max-width:820px){.steps{grid-template-columns:1fr;gap:var(--s4)}}
+@media (max-width:640px){.step{padding-left:var(--s5)}.step h3{font-size:var(--t-lg)}}
 .step{position:relative;padding-left:var(--s6)}
 .step-num{
   position:absolute;left:0;top:-6px;
@@ -680,6 +691,7 @@ fieldset{border:0;padding:0;margin:0 0 var(--s4)}
 }
 .chip input:checked + span::before{background:var(--gold-bright);border-color:var(--gold-bright)}
 
+@media (max-width:560px){.chips{gap:8px}.chip{flex:1 1 100%}.chip span{width:100%;box-sizing:border-box}}
 #otherWrap{display:none;margin-top:var(--s3)}
 #otherWrap.on{display:block}
 
@@ -848,7 +860,7 @@ footer{padding-block:var(--s6);border-top:1px solid var(--line);background:rgba(
 .gf-p{margin:.55em auto 0;max-width:34ch;font-family:var(--serif);font-size:clamp(.95rem,1.3vw,1.15rem);color:var(--ink-3);line-height:1.1}
 .us-wide::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,var(--ground) 0%,transparent 12%,transparent 88%,var(--ground) 100%)}
-@media (max-width:640px){.us-wide{aspect-ratio:4/5;max-height:none}}
+@media (max-width:640px){.us-wide{aspect-ratio:5/4;max-height:none;margin:var(--s3) 0 var(--s4)}}
 
 /* the old native orb, kept only for the fallback keyframe it shares */
 .orb{position:relative;aspect-ratio:1/1.02;isolation:isolate;border-radius:4px}
@@ -886,7 +898,24 @@ footer{padding-block:var(--s6);border-top:1px solid var(--line);background:rgba(
 .field>.wrap{position:relative;z-index:1}
 .booking-slot{border:0;padding:0;background:transparent}
 .booking-slot.glow-card{background:var(--glow-bg);border:1px solid var(--line-2)}
-.booking-slot>.glow-inner{padding:var(--s6);text-align:center}
+.booking-slot>.glow-inner{padding:var(--s5);text-align:center}
+.athena-lead{color:var(--ink-2);max-width:60ch;margin:0 auto var(--s3)}
+.athena-lead strong{color:var(--gold-bright);font-weight:500}
+.athena{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(220,199,136,.22)}
+.athena iframe{display:block;width:100%;height:min(82vh,860px);border:0;background:#fff}
+.athena-alt{font-size:var(--t-sm);color:var(--ink-3);margin:var(--s3) auto 0;max-width:60ch}
+@media (max-width:640px){.booking-slot>.glow-inner{padding:var(--s3)}.athena iframe{height:min(78vh,760px)}}
+
+/* touch has no hover: a tapped card or button must not stay lifted. Press states carry the feedback. */
+@media (hover:none){
+  .inc-card:hover{transform:none;border-color:var(--line)}
+  .inc-card:hover::before{opacity:0}
+  .btn-primary:hover{transform:none}
+  .btn-ghost:hover{transform:none;background:transparent;border-color:var(--line-2)}
+  .brand:hover .brand-mark{transform:none;filter:none}
+  .brand:hover .brand-word{letter-spacing:.22em;color:var(--ink-3)}
+  .inc-card:active{transform:scale(.985);border-color:var(--line-2)}
+}
 
 /* ============================================================
    ROW 4 + 5 · REVEALS. Final state lives in the markup.
@@ -962,7 +991,7 @@ h1{animation:headRise 1s var(--ease) both}
          Under the canvas the same skeleton sits as a CSS image, so JavaScript off and reduced
          motion still get the figure. On touch the lens drifts across the figure on its own. -->
     <div class="hero-scene" id="xrayScene" aria-hidden="true">
-      <div class="xr" data-xr data-xr-base="assets/xray-base.webp" data-xr-bones="assets/xray-bones.webp" data-xr-aspect="1.784" data-xr-home=".66,.5" data-xr-focus=".66,.5" data-xr-labels="6"></div>
+      <div class="xr" data-xr data-xr-base="assets/xray-base.webp" data-xr-bones="assets/xray-bones.webp" data-xr-aspect="1.784" data-xr-home=".66,.5" data-xr-focus=".66,.5" data-xr-figure=".54,.04,.78,.96" data-xr-scan="26" data-xr-labels="6"></div>
     </div>
     <div class="wrap grid">
 
@@ -1113,7 +1142,7 @@ h1{animation:headRise 1s var(--ease) both}
               <div class="card-3d" id="passCard">
                 <img src="assets/card-front.webp"
                      srcset="assets/card-front-700.webp 700w, assets/card-front-1050.webp 1050w, assets/card-front.webp 1400w"
-                     sizes="(max-width: 900px) 92vw, 34vw" width="1400" height="905" loading="lazy"
+                     sizes="(max-width: 900px) 92vw, 34vw" width="1400" height="905" loading="lazy" decoding="async"
                      alt="The GitelCare VIP Guest Pass: a black card edged in gold, reading VIP Guest Pass, one complimentary visit.">
               </div>
             </div>
@@ -1234,18 +1263,20 @@ h1{animation:headRise 1s var(--ease) both}
     <div class="us-wide gf" id="bookingScene" data-gf data-gf-intensity=".55" data-gf-color="#C79A3C" data-gf-hi="#F8F1D4" data-gf-speed=".55" data-gf-labels="6" data-gf-calm=".85" aria-hidden="true">
       <div class="gf-words">
         <p class="gf-h">Pick your own time.</p>
-        <p class="gf-p">Online scheduling is being connected to the practice calendar.</p>
+        <p class="gf-p">The practice calendar is open below. Choose the day that suits you.</p>
       </div>
     </div>
     <div class="wrap">
       <div class="booking-slot glow-card" data-rise data-glow-sweep>
         <span class="edge-light glow-layer" aria-hidden="true"></span>
         <div class="glow-inner">
-        <p style="color:var(--ink-3);margin-inline:auto">
-          Online scheduling is being connected to the practice calendar. Until it is live, claim your
-          pass above and our team will call you, or reach the practice on
-          <a class="lnk" href="tel:+13057710034">(305) 771-0034</a>.
-        </p>
+          <p class="athena-lead">Choose a day and time on the practice calendar. Pick <strong>New patient</strong>, then the visit reason, and the open days light up.</p>
+          <div class="athena">
+            <iframe src="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" title="Book your GitelCare assessment on the practice calendar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <p class="athena-alt">Rather book in a full window, or the calendar did not load?
+            <a class="lnk" href="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" target="_blank" rel="noopener">Open the scheduler</a>
+            or call <a class="lnk" href="tel:+13057710034">(305) 771-0034</a>.</p>
         </div>
       </div>
     </div>
@@ -1355,14 +1386,33 @@ h1{animation:headRise 1s var(--ease) both}
   /* ---------- ROW 17 · the star, pointer driven, real perspective ---------- */
   (function(){
     var star = document.getElementById("passCard");
-    if (!star || reduced || !fine || !hasGsap) return;
+    if (!star || reduced || !hasGsap) return;
     var rx = gsap.quickTo(star, "rotationX", { duration: .7, ease: "power3" });
     var ry = gsap.quickTo(star, "rotationY", { duration: .7, ease: "power3" });
-    window.addEventListener("pointermove", function(e){
-      var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-      rx(4 - ((e.clientY - cy) / cy) * 5);
-      ry(-8 + ((e.clientX - cx) / cx) * 7);
-    }, { passive: true });
+    /* idle: the card breathes on its own, so it is never a still picture on a phone. Jordan
+       2026-08-28: "the vip guest pass is not moveable on mobile which it should be." */
+    var idle = gsap.timeline({ repeat:-1, yoyo:true, defaults:{ ease:"sine.inOut" } })
+      .to(star, { rotationY:-2, rotationX:7, duration:3.2 })
+      .to(star, { rotationY:-13, rotationX:1, duration:3.6 });
+    var idleTimer;
+    function held(){ idle.pause(); clearTimeout(idleTimer); idleTimer = setTimeout(function(){ idle.resume(); }, 2200); }
+    if (fine){
+      window.addEventListener("pointermove", function(e){
+        held();
+        var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+        rx(4 - ((e.clientY - cy) / cy) * 5);
+        ry(-8 + ((e.clientX - cx) / cx) * 7);
+      }, { passive: true });
+    } else {
+      /* touch: a finger on the card tilts it toward the finger, transforms only, passive
+         listeners so the page still scrolls, and the float resumes when the finger lifts */
+      var box = star.parentNode;
+      function tilt(t){ var r = box.getBoundingClientRect(); var nx = (t.clientX - r.left) / r.width - .5, ny = (t.clientY - r.top) / r.height - .5;
+        rx(4 - ny * 22); ry(-8 + nx * 26); }
+      box.addEventListener("touchstart", function(e){ held(); tilt(e.touches[0]); }, { passive:true });
+      box.addEventListener("touchmove",  function(e){ held(); tilt(e.touches[0]); }, { passive:true });
+      box.addEventListener("touchend",   function(){ idle.resume(); }, { passive:true });
+    }
   })();
 
   /* ROW 2 · custom cursor: none. Jordan 2026-08-27: most patients arrive on mobile through the
@@ -1869,7 +1919,7 @@ h1{animation:headRise 1s var(--ease) both}
       return { f:f, t:t, w:w, h:h }; }
     var A, B, T, W=0, H=0, TW=48, TH=27, thumb=new Uint8Array(TW*TH*4);
     function size(){
-      var dpr=Math.min(window.devicePixelRatio||1,1.25); var r=root.getBoundingClientRect();
+      var r=root.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1, r.width<r.height ? 1 : 1.25);
       var w=Math.max(2,Math.round(r.width*dpr)), h=Math.max(2,Math.round(r.height*dpr));
       if (w===W && h===H) return; W=w; H=h; gl.width=w; gl.height=h; ui.width=w; ui.height=h;
       if (A){ [A,B,T].forEach(function(x){ g.deleteTexture(x.t); g.deleteFramebuffer(x.f); }); }
@@ -2049,7 +2099,9 @@ h1{animation:headRise 1s var(--ease) both}
       rim: parseFloat(d.xrRim || ".2"), fog: parseFloat(d.xrFog || ".6"), para: parseFloat(d.xrParallax || "1"),
       labels: parseInt(d.xrLabels || "6", 10), idle: d.xrIdle || "drift", gold: d.xrGold || "#C79A3C", ground: d.xrGround || "#0b0906",
       home: (d.xrHome || ".66,.5").split(",").map(Number),
-      focus: (d.xrFocus || d.xrHome || ".66,.5").split(",").map(Number)
+      focus: (d.xrFocus || d.xrHome || ".66,.5").split(",").map(Number),
+      figure: (d.xrFigure || ".54,.04,.78,.96").split(",").map(Number),   /* the anatomy's box in IMAGE coordinates, x0 y0 x1 y1, y up */
+      scan: parseFloat(d.xrScan || "26")                                 /* seconds for one full pass over the figure */
     };
     if (!P.base || !P.bones){ root.dataset.xrError = "no images"; return; }
     var gl = root.querySelector("canvas.xr-gl"), ui = root.querySelector("canvas.xr-ui");
@@ -2075,7 +2127,7 @@ h1{animation:headRise 1s var(--ease) both}
       var f=g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER,f); g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0); g.bindFramebuffer(g.FRAMEBUFFER,null); return { f:f, t:t }; }
     var W=0,H=0, screenTex=null;
     function size(){
-      var dpr=Math.min(window.devicePixelRatio||1,1.25); var r=root.getBoundingClientRect();
+      var r=root.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1, r.width<r.height ? 1 : 1.25);
       var w=Math.max(2,Math.round(r.width*dpr)), h=Math.max(2,Math.round(r.height*dpr));
       if (w===W && h===H) return; W=w; H=h; gl.width=w; gl.height=h; ui.width=w; ui.height=h;
       if (!T) T=fbo(TW,TH);
@@ -2100,11 +2152,23 @@ h1{animation:headRise 1s var(--ease) both}
     root.addEventListener("touchend", function(){ hover=false; }, { passive:true });
     /* where the figure sits on THIS canvas: a tall canvas windows the image around uFocus, so the
        figure lands near the centre and the lens home moves with it, with a smaller drift */
-    /* portrait: the copy sits over the top half of the figure, so the lens rests on the lower body
-       and drifts less, and the readings stay off (they would land under the button text) */
+    /* where a point of the IMAGE lands on THIS canvas, through the same cover-fit the shader uses */
+    function toCanvas(ix, iy){
+      var ca=W/H;
+      if (ca<aspect){ var sc=ca/aspect, off=Math.min(Math.max(P.focus[0]-sc*.5,0),1-sc); return [ (ix-off)/sc, iy ]; }
+      var sy=aspect/ca, offy=Math.min(Math.max(P.focus[1]-sy*.5,0),1-sy); return [ ix, (iy-offy)/sy ];
+    }
     function portrait(){ return W/H < 1; }
-    function homeNow(){ var ca=W/H; if (ca<aspect){ var sc=ca/aspect, off=Math.min(Math.max(P.focus[0]-sc*.5,0),1-sc); return [ (P.focus[0]-off)/sc, portrait() ? Math.min(P.home[1], .3) : P.home[1] ]; } return P.home.slice(); }
-    function drift(t){ var h=homeNow(), k=portrait()?.35:1; return [ h[0]+(Math.sin(t*.23)*.11+Math.sin(t*.07)*.04)*k, h[1]+(Math.cos(t*.19)*.16+Math.sin(t*.11)*.05)*k ]; }
+    function homeNow(){ return toCanvas(P.home[0], P.home[1]); }
+    /* the scan: a slow figure-of-eight that visits the whole anatomy, head to feet and hand to hand,
+       inside the figure box. Same path on desktop and phone; a pointer on desktop takes over
+       while it hovers and the scan resumes four seconds after it leaves. */
+    function drift(t){
+      var f=P.figure, w=t*(2*Math.PI/P.scan);
+      var ix=(f[0]+f[2])/2 + (f[2]-f[0])/2*Math.sin(w)*.9;
+      var iy=(f[1]+f[3])/2 + (f[3]-f[1])/2*Math.sin(2*w+.6)*.82;
+      return toCanvas(ix, iy);
+    }
 
     /* the tracker, same method as the gold field: eight persistent bright spots off a thumbnail */
     var slots=[]; for (var i=0;i<8;i++) slots.push({ x:-1,y:-1,v:0,tx:0,ty:0,alive:false });
