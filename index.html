@@ -704,11 +704,16 @@ fieldset{border:0;padding:0;margin:0 0 var(--s4)}
 .consent a{color:var(--gold-text)}
 
 .form-status{
-  display:none;margin-bottom:var(--s4);padding:var(--s3);
+  display:none;margin:var(--s4) 0 0;padding:var(--s3);
   border:1px solid var(--line-2);border-radius:2px;background:var(--overlay);
   font-size:var(--t-sm);color:var(--ink-2);
 }
 .form-status.on{display:block}
+.form-status p{margin:0}
+.form-status .acts{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.form-status .acts .btn{flex:1 1 auto;justify-content:center;text-align:center;min-height:44px}
+@media (max-width:560px){.form-status{padding:var(--s3) var(--s2)}.form-status .acts .btn{flex:1 1 100%;padding-left:10px;padding-right:10px;font-size:.92rem}}
+.form-status:focus{outline:none}
 
 .thanks{display:none;text-align:center;padding:var(--s5) 0}
 .thanks.on{display:block}
@@ -1188,8 +1193,6 @@ h1{animation:headRise 1s var(--ease) both}
             <span class="meter-val" id="meterLabel">0 of 5 complete</span>
           </div>
 
-          <div class="form-status" id="formStatus" role="alert"></div>
-
           <div class="field">
             <label for="f-name">Full name<span class="req" aria-hidden="true">*</span></label>
             <input type="text" id="f-name" name="name" autocomplete="name" required
@@ -1252,6 +1255,11 @@ h1{animation:headRise 1s var(--ease) both}
             <span class="btn-label">Claim My Complimentary Visit</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg>
           </button>
+
+          <!-- v4.6.2: sits UNDER the button. It used to sit above the fields, 800 px off screen on a
+               phone by the time anyone tapped, so the not-connected message was never seen and the
+               button read as dead. Reported by the practice on 28 Aug. -->
+          <div class="form-status" id="formStatus" role="alert" tabindex="-1"></div>
 
           <p class="consent">
             We use your details only to arrange this visit and to contact you about it. We never sell
@@ -1547,7 +1555,22 @@ h1{animation:headRise 1s var(--ease) both}
   var status = document.getElementById("formStatus");
   var thanks = document.getElementById("thanks");
 
-  function say(msg){ status.textContent = msg; status.classList.add("on"); }
+  /* Writes the message under the button and brings it into view. With acts=true it also offers
+     the two paths that work today: the practice calendar (Athena, verified into their pipeline)
+     and a call. The markup is fixed text from this file, never user input. */
+  function say(msg, acts){
+    status.textContent = "";
+    var p = document.createElement("p"); p.textContent = msg; status.appendChild(p);
+    if (acts){
+      var row = document.createElement("div"); row.className = "acts";
+      row.innerHTML = '<a class="btn btn-primary" href="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" target="_blank" rel="noopener">Open the practice calendar</a>' +
+                      '<a class="btn btn-ghost" href="tel:+13057710034">Call (305) 771-0034</a>';
+      status.appendChild(row);
+    }
+    status.classList.add("on");
+    try { status.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); } catch(e){}
+    status.focus({ preventScroll: true });
+  }
 
   form.addEventListener("submit", function(e){
     e.preventDefault();
@@ -1556,7 +1579,7 @@ h1{animation:headRise 1s var(--ease) both}
     if (!validate()) return;
 
     if (!CONFIG.ghlEndpoint){
-      say("This form is not connected yet. Please call the practice on (305) 771-0034 and we will book you straight in.");
+      say("Our online form is not connected yet. Book your time on the practice calendar now, or call us and we will book you straight in.", true);
       return;
     }
 
@@ -1590,7 +1613,7 @@ h1{animation:headRise 1s var(--ease) both}
     .catch(function(){
       btn.removeAttribute("aria-busy");
       btn.querySelector(".btn-label").textContent = "Claim My Complimentary Visit";
-      say("We could not send that just now. Please call the practice on (305) 771-0034 and we will book you straight in.");
+      say("We could not send that just now. Book your time on the practice calendar, or call us and we will book you straight in.", true);
     });
   });
 
