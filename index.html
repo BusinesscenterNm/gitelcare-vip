@@ -14,16 +14,16 @@
 <meta property="og:title" content="VIP Guest Pass | GitelCare Longevity Center">
 <meta property="og:description" content="One complimentary G3 Longevity Assessment, by invitation only. Body composition, cardiovascular and performance testing, and a personalized roadmap reviewed by a physician.">
 <meta property="og:url" content="https://www.gitelcare.com/vip">
-<meta property="og:image" content="https://www.gitelcare.com/vip/assets/card-front.webp">
+<meta property="og:image" content="https://www.gitelcare.com/vip/assets/card-front-v2.webp">
 <meta property="og:image:alt" content="The GitelCare VIP Guest Pass, a black card with a gold border and gold lettering.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VIP Guest Pass | GitelCare Longevity Center">
 <meta name="twitter:description" content="One complimentary G3 Longevity Assessment, by invitation only.">
-<meta name="twitter:image" content="https://www.gitelcare.com/vip/assets/card-front.webp">
+<meta name="twitter:image" content="https://www.gitelcare.com/vip/assets/card-front-v2.webp">
 <meta name="theme-color" content="#070707">
 
-<link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon-v2.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-v2.png">
 
 <link rel="preload" href="fonts/zodiak-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -105,7 +105,7 @@
 
   HERO-PROOF: physician led, dual board certified, MDVIP affiliated. Verifiable credentials rather than testimonials, because none are invented. Reasoning in index.brief.md.
 
-  SOURCED: assets/card-front.webp, assets/logo-mark.png, assets/xray-bones.webp, assets/xray-base.webp, assets/source/unicorn_R1bx1ZINbFQjA9U6SxaP.json, assets/source/logo-svg-embedded.png, assets/icon-physicals.png, assets/source/unicorn_iKg4Bw8jsL8F6xgPLgRi.json, assets/source/unicorn_dwgvS1K0LjHvqIheNoS3.json, js/gsap.min.js, fonts/zodiak-var.woff2, fonts/manrope-var.woff2, index.brief.md
+  SOURCED: assets/card-front-v2.webp, assets/logo-mark-v2.png, assets/xray-bones.webp, assets/xray-base.webp, assets/source/unicorn_R1bx1ZINbFQjA9U6SxaP.json, assets/source/logo-svg-embedded.png, assets/icon-physicals.png, assets/source/unicorn_iKg4Bw8jsL8F6xgPLgRi.json, assets/source/unicorn_dwgvS1K0LjHvqIheNoS3.json, js/gsap.min.js, fonts/zodiak-var.woff2, fonts/manrope-var.woff2, index.brief.md
   COMPONENTS: fold-text, stroke-text, shiny-text, border-glow ported from React Bits as sent, each with the Customize panel in the bank :: xray-lens-native, Jordan's X RAY RUNNER scene pulled with unicorn.py for its parameters and rebuilt in our own WebGL2 :: gold-automations-native, his Automations scene rebuilt clean-room in our own WebGL2 :: customize-panel and unicorn-editor foundations :: quatrefoil-lattice-ground
   LICENCE: no Unicorn Studio code, shader or runtime ships on this page. Both effects are clean-room rebuilds in our own WebGL2 from the pulled scenes' parameters, so no watermark and no Unicorn plan applies; the Legend decision is closed. The pulled JSON stays in assets/source as the study record only. Images: skeleton render by Rohit Choudhari on Unsplash (Unsplash licence, commercial use allowed, no attribution required), processed into the two gold layers here. Flagged to Jordan before the passes print; his call.
 
@@ -906,7 +906,12 @@ footer{padding-block:var(--s6);border-top:1px solid var(--line);background:rgba(
 .athena{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(220,199,136,.22)}
 .athena iframe{display:block;width:100%;height:min(82vh,860px);border:0;background:#fff}
 .athena-alt{font-size:var(--t-sm);color:var(--ink-3);margin:var(--s3) auto 0;max-width:60ch}
-.athena-cta{display:none;margin:0 auto var(--s3);width:100%;justify-content:center}
+.athena-cta{display:none;margin:0 auto var(--s3);width:100%;justify-content:center;position:relative;overflow:hidden}
+/* the phone has no hover to fire the primary shine, so this one runs it every four seconds */
+.athena-cta::after{animation:ctaShine 4.2s var(--ease) infinite}
+@keyframes ctaShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.athena-cta:active{transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){.athena-cta::after{animation:none}}
 /* the calendar is a desktop layout inside its frame; on a phone it drags sideways, so the phone
    opens it full screen instead, where Athena's own responsive layout takes over */
 @media (max-width:640px){.athena{display:none}.athena-cta{display:inline-flex}.athena-alt{display:none}}
@@ -978,7 +983,7 @@ h1{animation:headRise 1s var(--ease) both}
 <header class="brandbar">
   <div class="wrap">
     <a class="brand" href="https://www.gitelcare.com" aria-label="GitelCare home">
-      <img class="brand-mark" src="assets/logo-mark.png" alt="" width="340" height="390">
+      <img class="brand-mark" src="assets/logo-mark-v2.png" alt="" width="340" height="390">
       <span class="brand-word" aria-hidden="true"><b>GITEL</b>CARE<sup>™</sup></span>
     </a>
     <a class="tel" href="tel:+13057710034">
@@ -997,7 +1002,7 @@ h1{animation:headRise 1s var(--ease) both}
          Under the canvas the same skeleton sits as a CSS image, so JavaScript off and reduced
          motion still get the figure. On touch the lens drifts across the figure on its own. -->
     <div class="hero-scene" id="xrayScene" aria-hidden="true">
-      <div class="xr" data-xr data-xr-base="assets/xray-base.webp" data-xr-bones="assets/xray-bones.webp" data-xr-aspect="1.784" data-xr-home=".66,.72" data-xr-focus=".66,.5" data-xr-labels="3" data-xr-dwell="2.6" data-xr-travel="2.4"></div>
+      <div class="xr" data-xr data-xr-base="assets/xray-base.webp" data-xr-bones="assets/xray-bones.webp" data-xr-aspect="1.784" data-xr-home=".66,.72" data-xr-focus=".66,.5" data-xr-labels="5" data-xr-dwell="1.3" data-xr-travel="1.2" data-xr-fog="0"></div>
     </div>
     <div class="wrap grid">
 
@@ -1146,8 +1151,8 @@ h1{animation:headRise 1s var(--ease) both}
           <div class="glow-inner">
             <div class="card-stage">
               <div class="card-3d" id="passCard">
-                <img src="assets/card-front.webp"
-                     srcset="assets/card-front-700.webp 700w, assets/card-front-1050.webp 1050w, assets/card-front.webp 1400w"
+                <img src="assets/card-front-v2.webp"
+                     srcset="assets/card-front-v2-700.webp 700w, assets/card-front-v2-1050.webp 1050w, assets/card-front-v2.webp 1400w"
                      sizes="(max-width: 900px) 92vw, 34vw" width="1400" height="906" loading="lazy" decoding="async"
                      alt="The GitelCare VIP Guest Pass: a black card edged in gold with the caduceus, reading GitelCare Longevity Center, VIP Guest Pass, one complimentary visit.">
               </div>
@@ -1161,7 +1166,7 @@ h1{animation:headRise 1s var(--ease) both}
         <div class="glow-inner">
 
         <div class="thanks" id="thanks" role="status" aria-live="polite">
-          <img src="assets/logo-mark.png" alt="" aria-hidden="true" width="340" height="390">
+          <img src="assets/logo-mark-v2.png" alt="" aria-hidden="true" width="340" height="390">
           <h3 style="margin-bottom:12px">Your pass is claimed.</h3>
           <p style="margin-inline:auto;color:var(--ink-3)">
             Our team will call you to arrange your visit, usually within 1 business day. If you
@@ -1266,7 +1271,7 @@ h1{animation:headRise 1s var(--ease) both}
     </div>
     <!-- the booking field: Jordan's Automations scene rebuilt clean-room in our own WebGL2, so no
          Unicorn runtime, no watermark, gold, and a touch calmer. Banked as gold-automations-native. -->
-    <div class="us-wide gf" id="bookingScene" data-gf data-gf-intensity=".55" data-gf-color="#C79A3C" data-gf-hi="#F8F1D4" data-gf-speed=".55" data-gf-labels="6" data-gf-calm=".85" aria-hidden="true">
+    <div class="us-wide gf" id="bookingScene" data-gf data-gf-intensity=".55" data-gf-color="#C79A3C" data-gf-hi="#F8F1D4" data-gf-speed=".5" data-gf-labels="6" data-gf-calm="1" aria-hidden="true">
       <div class="gf-words">
         <p class="gf-h">Pick your own time.</p>
         <p class="gf-p">The practice calendar is open below. Choose the day that suits you.</p>
@@ -1277,7 +1282,7 @@ h1{animation:headRise 1s var(--ease) both}
         <span class="edge-light glow-layer" aria-hidden="true"></span>
         <div class="glow-inner">
           <p class="athena-lead">Choose a day and time on the practice calendar. Pick <strong>New patient</strong>, then the visit reason, and the open days light up.</p>
-          <a class="btn btn-ghost btn-lg athena-cta" href="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" target="_blank" rel="noopener">
+          <a class="btn btn-primary btn-lg athena-cta" href="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" target="_blank" rel="noopener">
             Open the practice calendar
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14zM5 5h6v2H7v10h10v-4h2v6H5z"/></svg>
           </a>
@@ -1979,7 +1984,7 @@ h1{animation:headRise 1s var(--ease) both}
       var picked=[]; for (var k=0;k<peaks.length&&picked.length<P.labels;k++){ var p=peaks[k], far=true; for (var m=0;m<picked.length;m++){ if (Math.hypot((p.x-picked[m].x)*1.78,p.y-picked[m].y)<.14){ far=false; break; } } if (far) picked.push(p); }
       /* keep slots stable: match each live slot to its nearest peak, hand the rest to free slots */
       var used=[];
-      slots.forEach(function(s){ if(!s.alive) return; var best=-1,bd=.16+.14*P.calm; picked.forEach(function(p,i){ if(used.indexOf(i)>-1) return; var dd=Math.hypot((p.x-s.tx)*1.78,p.y-s.ty); if(dd<bd){bd=dd;best=i;} }); if(best>-1){ used.push(best); s.tx=picked[best].x; s.ty=picked[best].y; s.v=picked[best].v; } else s.alive=false; });
+      slots.forEach(function(s){ if(!s.alive) return; var best=-1,bd=.16+.22*P.calm; picked.forEach(function(p,i){ if(used.indexOf(i)>-1) return; var dd=Math.hypot((p.x-s.tx)*1.78,p.y-s.ty); if(dd<bd){bd=dd;best=i;} }); if(best>-1){ used.push(best); s.tx=picked[best].x; s.ty=picked[best].y; s.v=picked[best].v; } else s.alive=false; });
       picked.forEach(function(p,i){ if(used.indexOf(i)>-1) return; for (var q=0;q<slots.length;q++){ if(!slots[q].alive){ slots[q]={ x:p.x,y:p.y,tx:p.x,ty:p.y,v:p.v,alive:true }; break; } } });
     }
     function drawUI(){
@@ -1987,7 +1992,7 @@ h1{animation:headRise 1s var(--ease) both}
       var live=slots.filter(function(s){ return s.alive; }); if(!live.length) return;
       var asp=W/H, c=P.hi;
       ctx.strokeStyle=c; ctx.fillStyle=c; ctx.globalAlpha=.9; ctx.lineWidth=Math.max(1,H*.0012);
-      var ease = .12 - .09*P.calm;
+      var ease = .12 - .10*P.calm;
       var pts=live.map(function(s){ s.x+=(s.tx-s.x)*ease; s.y+=(s.ty-s.y)*ease; return { X:s.x*W, Y:(1-s.y)*H, v:s.v, ax:s.x*asp, ay:s.y }; });
       ctx.setLineDash([H*.004,H*.008]);
       for (var i=0;i<pts.length&&pts.length>1;i++){ var a=pts[i], b=pts[(i+1)%pts.length]; if (Math.hypot(a.ax-b.ax,a.ay-b.ay)>.5) continue; ctx.beginPath(); ctx.moveTo(a.X,a.Y); ctx.lineTo(b.X,b.Y); ctx.stroke(); }
@@ -2021,7 +2026,7 @@ h1{animation:headRise 1s var(--ease) both}
       g.uniform1f(pPost.u.uDither,P.dither); g.uniform1f(pPost.u.uIntensity,P.intensity); g.uniform1f(pPost.u.uFlicker, 8 - 6*P.calm);
       g.drawArrays(g.TRIANGLES,0,3);
       /* 4 thumbnail for the tracker, every fourth frame */
-      var every = 4 + Math.round(P.calm*20);   /* calm: re-detect less often, so the dots stop hopping */
+      var every = 4 + Math.round(P.calm*44);   /* calm: re-detect less often, so the dots stop hopping */
       if (P.labels>0 && (frame%every===0 || frame<2)){
         g.bindFramebuffer(g.FRAMEBUFFER,T.f); g.viewport(0,0,TW,TH); g.useProgram(pThumb.p);
         g.bindTexture(g.TEXTURE_2D,B.t); g.uniform1i(pThumb.u.uTex,0); g.uniform2f(pThumb.u.uRes,TW,TH); g.uniform1f(pThumb.u.uTime,t);
@@ -2059,31 +2064,42 @@ h1{animation:headRise 1s var(--ease) both}
      chest -> sternum, triceps -> triceps brachii, forearms -> radius and ulna, hands -> carpals,
      quads -> quadriceps femoris, feet -> tarsals. */
   var DEFAULT_LANDMARKS = [
-    { n:"Cranium",            x:.660, y:.860 },
-    { n:"Cervical spine",     x:.660, y:.790 },
-    { n:"Clavicle",           x:.635, y:.765 },
-    { n:"Triceps brachii",    x:.585, y:.752, side:"L" },
-    { n:"Radius and ulna",    x:.545, y:.746, side:"L" },
-    { n:"Carpals",            x:.512, y:.744, side:"L" },
-    { n:"Sternum",            x:.660, y:.722 },
-    { n:"Triceps brachii",    x:.735, y:.752, side:"R" },
-    { n:"Radius and ulna",    x:.775, y:.746, side:"R" },
-    { n:"Carpals",            x:.808, y:.744, side:"R" },
-    { n:"Diaphragm",          x:.660, y:.655 },
-    { n:"Lumbar spine",       x:.660, y:.600 },
-    { n:"Pelvis",             x:.660, y:.545 },
-    { n:"Quadriceps femoris", x:.645, y:.450, side:"L" },
-    { n:"Patella",            x:.645, y:.345, side:"L" },
-    { n:"Tibia",              x:.647, y:.260, side:"L" },
-    { n:"Tarsals",            x:.645, y:.130, side:"L" },
-    { n:"Tarsals",            x:.680, y:.130, side:"R" },
-    { n:"Tibia",              x:.676, y:.260, side:"R" },
-    { n:"Patella",            x:.678, y:.345, side:"R" },
-    { n:"Quadriceps femoris", x:.678, y:.450, side:"R" }
+    { n:"Cranium",             x:.660, y:.870 },
+    { n:"Mandible",            x:.660, y:.825 },
+    { n:"Cervical spine",      x:.660, y:.790 },
+    { n:"Clavicle",            x:.635, y:.765 },
+    { n:"Scapula",             x:.625, y:.745 },
+    { n:"Biceps brachii",      x:.600, y:.753, side:"L" },
+    { n:"Triceps brachii",     x:.575, y:.750, side:"L" },
+    { n:"Radius and ulna",     x:.545, y:.746, side:"L" },
+    { n:"Carpals",             x:.512, y:.744, side:"L" },
+    { n:"Sternum",             x:.660, y:.722 },
+    { n:"Thoracic cage",       x:.660, y:.690 },
+    { n:"Biceps brachii",      x:.720, y:.753, side:"R" },
+    { n:"Triceps brachii",     x:.745, y:.750, side:"R" },
+    { n:"Radius and ulna",     x:.775, y:.746, side:"R" },
+    { n:"Carpals",             x:.808, y:.744, side:"R" },
+    { n:"Diaphragm",           x:.660, y:.655 },
+    { n:"Lumbar spine",        x:.660, y:.600 },
+    { n:"Pelvis",              x:.660, y:.545 },
+    { n:"Femur",               x:.643, y:.480, side:"L" },
+    { n:"Quadriceps femoris",  x:.647, y:.430, side:"L" },
+    { n:"Patella",             x:.645, y:.345, side:"L" },
+    { n:"Gastrocnemius",       x:.647, y:.290, side:"L" },
+    { n:"Tibia",               x:.647, y:.240, side:"L" },
+    { n:"Talocrural joint",    x:.645, y:.165, side:"L" },
+    { n:"Tarsals",             x:.645, y:.125, side:"L" },
+    { n:"Tarsals",             x:.680, y:.125, side:"R" },
+    { n:"Talocrural joint",    x:.678, y:.165, side:"R" },
+    { n:"Tibia",               x:.676, y:.240, side:"R" },
+    { n:"Gastrocnemius",       x:.676, y:.290, side:"R" },
+    { n:"Patella",             x:.678, y:.345, side:"R" },
+    { n:"Quadriceps femoris",  x:.676, y:.430, side:"R" },
+    { n:"Femur",               x:.680, y:.480, side:"R" }
   ];
-  /* the tour: down the left arm, back through the chest, down the right arm, then the spine and
-     both legs, ending at the head. Indices into the landmark list above. */
-  var DEFAULT_TOUR = [0,1,2,3,4,5,6,7,8,9,6,10,11,12,13,14,15,16,17,18,19,20,12,11,10,6,1];
+  /* the tour: head, down the left arm, back through the chest, down the right arm, then the
+     spine and both legs, back up to the head. Indices into the landmark list above. */
+  var DEFAULT_TOUR = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,10,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,17,16,15,9,2];
 
   var VS = "#version 300 es\nprecision highp float;const vec2 P[3]=vec2[3](vec2(-1.,-1.),vec2(3.,-1.),vec2(-1.,3.));out vec2 vUv;void main(){vec2 p=P[gl_VertexID];vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
 
@@ -2115,7 +2131,7 @@ h1{animation:headRise 1s var(--ease) both}
     " base+=uGold*uFog*.28*smoothstep(.35,.85,fg);\n" +
     " vec2 uvA=uv*a;vec2 cA=uMouse*a;float R=uRadius;float d=distance(uvA,cA);\n" +
     " vec2 luvA=fisheye(uvA,cA,R);vec2 luv=luvA/a;\n" +
-    " float warp=fbm(luv*a*6.+uTime*.08)-.5;luv+=warp*.006;\n" +
+    " float warp=fbm(luv*a*6.+uTime*.08)-.5;luv+=warp*.002;\n" +
     " float ang=atan(luvA.y-cA.y,luvA.x-cA.x);\n" +
     " vec3 xr=chrom(luv,d,ang);\n" +
     " float t=smoothstep(0.,R,d);float rim=1.-sqrt(max(0.,1.-t*t));xr+=vec3(uRim)*rim;\n" +
@@ -2152,12 +2168,13 @@ h1{animation:headRise 1s var(--ease) both}
     var P = {
       base: d.xrBase, bones: d.xrBones, aspect: parseFloat(d.xrAspect || "0") || 0,
       radius: parseFloat(d.xrRadius || ".2"), fish: parseFloat(d.xrFisheye || ".12"), chroma: parseFloat(d.xrChroma || ".69"),
-      rim: parseFloat(d.xrRim || ".2"), fog: parseFloat(d.xrFog || ".6"), para: parseFloat(d.xrParallax || "1"),
-      labels: parseInt(d.xrLabels || "3", 10), idle: d.xrIdle || "tour", gold: d.xrGold || "#C79A3C", ground: d.xrGround || "#0b0906",
+      rim: parseFloat(d.xrRim || ".2"), fog: parseFloat(d.xrFog || "0"), para: parseFloat(d.xrParallax || "1"),
+      labels: parseInt(d.xrLabels || "5", 10), idle: d.xrIdle || "tour", gold: d.xrGold || "#C79A3C", ground: d.xrGround || "#0b0906",
       home: (d.xrHome || ".66,.72").split(",").map(Number),
       focus: (d.xrFocus || d.xrHome || ".66,.5").split(",").map(Number),
       landmarks: jsonAttr(d.xrLandmarks, DEFAULT_LANDMARKS),
-      dwell: parseFloat(d.xrDwell || "2.6"), travel: parseFloat(d.xrTravel || "2.4"), reach: parseFloat(d.xrReach || "1.35")
+      dwell: parseFloat(d.xrDwell || "1.3"), travel: parseFloat(d.xrTravel || "1.2"), reach: parseFloat(d.xrReach || "1.4"),
+      steer: d.xrSteer === "true"   /* off by default: Jordan 2026-08-28, steering it with the pointer lagged and fought the tour */
     };
     var tourNames = jsonAttr(d.xrTour, null);
     var TOUR = tourNames ? tourNames.map(function(n){ var i = P.landmarks.findIndex(function(l){ return l.n === n; }); return i < 0 ? 0 : i; }) : (P.landmarks === DEFAULT_LANDMARKS ? DEFAULT_TOUR : P.landmarks.map(function(_, i){ return i; }));
@@ -2216,14 +2233,17 @@ h1{animation:headRise 1s var(--ease) both}
     /* the pointer: a fine pointer takes the lens over while it hovers, with the original's easing */
     var mouse=[.5,.5], target=null, hover=false, lastMove=0, started=false;
     function onMove(x,y){ var r=root.getBoundingClientRect(); target=[(x-r.left)/r.width, 1-(y-r.top)/r.height]; hover=true; lastMove=performance.now(); }
-    if (fine){
+    if (fine && P.steer){
       root.addEventListener("pointermove", function(e){ if (e.pointerType==="mouse") onMove(e.clientX,e.clientY); }, { passive:true });
       root.addEventListener("pointerleave", function(){ hover=false; }, { passive:true });
     }
 
     /* the labels: every landmark within reach of the lens is named, up to P.labels at once, and
        each one fades over 700 ms rather than snapping */
-    var alpha = P.landmarks.map(function(){ return 0; }), lastNow = 0;
+    var alpha = P.landmarks.map(function(){ return 0; }), slotY = P.landmarks.map(function(){ return 0; }), lastNow = 0;
+    /* the labels sit in a column beside the lens, one row each, in body order, with a leader from
+       each ring to its row; the column swaps to the left when the lens is near the right edge.
+       Jordan 2026-08-28: the arm labels piled onto one line and read as one word. */
     function drawUI(now, cx, cy){
       var dt = lastNow ? Math.min(.05, (now - lastNow)/1000) : 0; lastNow = now;
       ctx.clearRect(0,0,W,H);
@@ -2232,26 +2252,37 @@ h1{animation:headRise 1s var(--ease) both}
         .filter(function(o){ return o.d <= reach && o.c[0] > -.02 && o.c[0] < 1.02 && o.c[1] > -.02 && o.c[1] < 1.02; })
         .sort(function(a,b){ return a.d-b.d; }).slice(0, P.labels);
       var on = {}; cands.forEach(function(o){ on[o.i] = true; });
-      var fs = Math.round(Math.max(11, H*.017)), rr = Math.max(2.5, H*.0045);
+      var fs = Math.round(Math.max(11, H*.017)), rr = Math.max(2.5, H*.0045), rowH = fs*1.75;
+      var lensPx = R*H;
+      ctx.font = "500 " + fs + "px Manrope, ui-sans-serif, system-ui, sans-serif";
+      var maxTw = 0; cands.forEach(function(o){ maxTw = Math.max(maxTw, ctx.measureText(P.landmarks[o.i].n.toUpperCase()).width); });
+      /* the column goes to whichever side has more room, and is clamped so every label stays on
+         the canvas; on a phone that means it may sit over the lens rather than off the screen */
+      var right = cx*W < W*.5;
+      var colX = right ? Math.min(cx*W + lensPx*1.12, W - maxTw - 8) : Math.max(cx*W - lensPx*1.12, maxTw + 8);
+      var rows = P.landmarks.map(function(l,i){ return { i:i, y:(1-toCanvas(l.x,l.y)[1])*H }; }).filter(function(r){ return on[r.i] || alpha[r.i] > .01; }).sort(function(a,b){ return a.y-b.y; });
+      var lastBottom = -1e9;
+      rows.forEach(function(r){ var y = Math.max(r.y, lastBottom + rowH); slotY[r.i] += (y - slotY[r.i]) * (slotY[r.i] ? .2 : 1); lastBottom = slotY[r.i]; });
       ctx.font = "500 " + fs + "px Manrope, ui-sans-serif, system-ui, sans-serif"; ctx.textBaseline = "middle";
       ctx.lineWidth = Math.max(1, H*.0011);
       P.landmarks.forEach(function(l, i){
         var goal = on[i] ? 1 : 0; alpha[i] += (goal - alpha[i]) * Math.min(1, dt / .7 * 1.6);
         if (alpha[i] < .01) return;
-        var c = toCanvas(l.x, l.y), X = c[0]*W, Y = (1-c[1])*H;
-        var right = (l.side !== "L") && !(l.side === undefined && c[0] > .82);
-        if (l.side === "R" && c[0] > .82) right = false;
-        var lead = Math.max(26, W*.03), tx = right ? X + lead : X - lead;
+        var c = toCanvas(l.x, l.y), X = c[0]*W, Y = (1-c[1])*H, ly = slotY[i] || Y;
+        var label = l.n.toUpperCase(), tw = ctx.measureText(label).width;
+        var tx = right ? colX : colX - tw;
         ctx.globalAlpha = alpha[i] * .95;
         ctx.strokeStyle = P.gold; ctx.fillStyle = "#F8F1D4";
         ctx.beginPath(); ctx.arc(X, Y, rr*1.3, 0, Math.PI*2); ctx.stroke();
         ctx.beginPath(); ctx.arc(X, Y, rr*.45, 0, Math.PI*2); ctx.fill();
-        ctx.setLineDash([H*.004, H*.006]); ctx.beginPath(); ctx.moveTo(X + (right? rr*2 : -rr*2), Y); ctx.lineTo(tx - (right? 6 : -6), Y); ctx.stroke(); ctx.setLineDash([]);
-        ctx.textAlign = right ? "left" : "right";
-        var label = l.n.toUpperCase();
-        ctx.fillStyle = "rgba(7,7,7,.55)"; var tw = ctx.measureText(label).width;
-        ctx.fillRect(right ? tx-4 : tx-tw-4, Y - fs*.7, tw + 8, fs*1.4);
-        ctx.fillStyle = "#F8F1D4"; ctx.fillText(label, tx, Y);
+        ctx.setLineDash([H*.004, H*.006]); ctx.beginPath();
+        ctx.moveTo(X + (right ? rr*2 : -rr*2), Y);
+        var kx = right ? tx - fs*.9 : tx + tw + fs*.9;
+        ctx.lineTo(kx - (right ? fs*.5 : -fs*.5), Y); ctx.lineTo(kx, ly); ctx.lineTo(right ? tx - 5 : tx + tw + 5, ly);
+        ctx.stroke(); ctx.setLineDash([]);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "rgba(7,7,7,.62)"; ctx.fillRect(tx-5, ly - fs*.72, tw + 10, fs*1.44);
+        ctx.fillStyle = "#F8F1D4"; ctx.fillText(label, tx, ly);
       });
       ctx.globalAlpha = 1;
     }
@@ -2262,7 +2293,7 @@ h1{animation:headRise 1s var(--ease) both}
       var t=(now-t0)/1000;
       var goal = (hover && target && now-lastMove<4000) ? target : (P.idle==="tour" && !reduced ? tourPoint(t) : homeNow());
       if (!started){ mouse=[goal[0],goal[1]]; started=true; }
-      mouse[0]+=(goal[0]-mouse[0])*.07; mouse[1]+=(goal[1]-mouse[1])*.07;
+      mouse[0]+=(goal[0]-mouse[0])*.1; mouse[1]+=(goal[1]-mouse[1])*.1;
       g.disable(g.DEPTH_TEST); g.disable(g.BLEND);
       g.bindFramebuffer(g.FRAMEBUFFER,null); g.viewport(0,0,W,H); g.useProgram(pMain.p);
       g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D,texBase); g.uniform1i(pMain.u.uBase,0);
