@@ -213,7 +213,9 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;overscroll-behavior-x:none}
+html,body{max-width:100%}
+body{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
 
 /* Guard 0, the page colour goes on BODY only. Painting <html> would stop the body
    background propagating to the root canvas and hide every z-index:-1 ground layer. */
@@ -800,7 +802,7 @@ footer{padding-block:var(--s6);border-top:1px solid var(--line);background:rgba(
   backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
 }
 .glow-card::before,.glow-card::after,.glow-card>.edge-light{content:"";position:absolute;inset:0;border-radius:inherit;transition:opacity .25s ease-out;z-index:-1}
-.glow-card:not(:hover):not(.sweep-active)::before,.glow-card:not(:hover):not(.sweep-active)::after,.glow-card:not(:hover):not(.sweep-active)>.edge-light{opacity:0;transition:opacity .75s ease-in-out}
+.glow-card:not(:hover):not(.sweep-active):not(.has-idle)::before,.glow-card:not(:hover):not(.sweep-active):not(.has-idle)::after,.glow-card:not(:hover):not(.sweep-active):not(.has-idle)>.edge-light{opacity:0;transition:opacity .75s ease-in-out}
 .glow-card::before{
   border:1px solid transparent;
   background:linear-gradient(var(--overlay) 0 100%) padding-box,linear-gradient(rgba(255,255,255,0) 0 100%) border-box,
@@ -904,6 +906,10 @@ footer{padding-block:var(--s6);border-top:1px solid var(--line);background:rgba(
 .athena{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(220,199,136,.22)}
 .athena iframe{display:block;width:100%;height:min(82vh,860px);border:0;background:#fff}
 .athena-alt{font-size:var(--t-sm);color:var(--ink-3);margin:var(--s3) auto 0;max-width:60ch}
+.athena-cta{display:none;margin:0 auto var(--s3);width:100%;justify-content:center}
+/* the calendar is a desktop layout inside its frame; on a phone it drags sideways, so the phone
+   opens it full screen instead, where Athena's own responsive layout takes over */
+@media (max-width:640px){.athena{display:none}.athena-cta{display:inline-flex}.athena-alt{display:none}}
 @media (max-width:640px){.booking-slot>.glow-inner{padding:var(--s3)}.athena iframe{height:min(78vh,760px)}}
 
 /* touch has no hover: a tapped card or button must not stay lifted. Press states carry the feedback. */
@@ -991,7 +997,7 @@ h1{animation:headRise 1s var(--ease) both}
          Under the canvas the same skeleton sits as a CSS image, so JavaScript off and reduced
          motion still get the figure. On touch the lens drifts across the figure on its own. -->
     <div class="hero-scene" id="xrayScene" aria-hidden="true">
-      <div class="xr" data-xr data-xr-base="assets/xray-base.webp" data-xr-bones="assets/xray-bones.webp" data-xr-aspect="1.784" data-xr-home=".66,.5" data-xr-focus=".66,.5" data-xr-figure=".54,.04,.78,.96" data-xr-scan="26" data-xr-labels="6"></div>
+      <div class="xr" data-xr data-xr-base="assets/xray-base.webp" data-xr-bones="assets/xray-bones.webp" data-xr-aspect="1.784" data-xr-home=".66,.72" data-xr-focus=".66,.5" data-xr-labels="3" data-xr-dwell="2.6" data-xr-travel="2.4"></div>
     </div>
     <div class="wrap grid">
 
@@ -1142,8 +1148,8 @@ h1{animation:headRise 1s var(--ease) both}
               <div class="card-3d" id="passCard">
                 <img src="assets/card-front.webp"
                      srcset="assets/card-front-700.webp 700w, assets/card-front-1050.webp 1050w, assets/card-front.webp 1400w"
-                     sizes="(max-width: 900px) 92vw, 34vw" width="1400" height="905" loading="lazy" decoding="async"
-                     alt="The GitelCare VIP Guest Pass: a black card edged in gold, reading VIP Guest Pass, one complimentary visit.">
+                     sizes="(max-width: 900px) 92vw, 34vw" width="1400" height="906" loading="lazy" decoding="async"
+                     alt="The GitelCare VIP Guest Pass: a black card edged in gold with the caduceus, reading GitelCare Longevity Center, VIP Guest Pass, one complimentary visit.">
               </div>
             </div>
             <p class="pass-note">Bring the pass you were given. The code on it is already filled in below.</p>
@@ -1155,7 +1161,7 @@ h1{animation:headRise 1s var(--ease) both}
         <div class="glow-inner">
 
         <div class="thanks" id="thanks" role="status" aria-live="polite">
-          <img src="assets/mark-gc.png" alt="" aria-hidden="true" width="440" height="413">
+          <img src="assets/logo-mark.png" alt="" aria-hidden="true" width="340" height="390">
           <h3 style="margin-bottom:12px">Your pass is claimed.</h3>
           <p style="margin-inline:auto;color:var(--ink-3)">
             Our team will call you to arrange your visit, usually within 1 business day. If you
@@ -1271,6 +1277,10 @@ h1{animation:headRise 1s var(--ease) both}
         <span class="edge-light glow-layer" aria-hidden="true"></span>
         <div class="glow-inner">
           <p class="athena-lead">Choose a day and time on the practice calendar. Pick <strong>New patient</strong>, then the visit reason, and the open days light up.</p>
+          <a class="btn btn-ghost btn-lg athena-cta" href="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" target="_blank" rel="noopener">
+            Open the practice calendar
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14zM5 5h6v2H7v10h10v-4h2v6H5z"/></svg>
+          </a>
           <div class="athena">
             <iframe src="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" title="Book your GitelCare assessment on the practice calendar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
@@ -1696,7 +1706,10 @@ h1{animation:headRise 1s var(--ease) both}
       function measure(){ var bb; try{bb=sT.getBBox();}catch(e){return;} if(!bb||!bb.width) return;
         var pad=Math.max(sw,size*.1); box={x:bb.x-pad,y:bb.y-pad,w:bb.width+pad*2,h:bb.height+pad*2};
         svg.setAttribute("viewBox",box.x+" "+box.y+" "+box.w+" "+box.h); wipe.setAttribute("x",box.x); wipe.setAttribute("y",box.y); wipe.setAttribute("height",box.h);
-        el.style.setProperty("--stroke-text-height", Math.round(Math.min(size*1.3, el.getBoundingClientRect().width * box.h / box.w))+"px"); }
+        el.style.setProperty("--stroke-text-height", Math.round(Math.min(size*1.3, el.getBoundingClientRect().width * box.h / box.w))+"px");
+        /* a phone scales this SVG down to a quarter; the outline is in user units, so it thins to
+           nothing and the draw reads as plain text. Scale the stroke up by the same factor. */
+        var k=Math.max(1, box.w / Math.max(1, el.getBoundingClientRect().width)); sT.setAttribute("stroke-width", (sw*k).toFixed(2)); }
       var strokes=Array.from(sT.querySelectorAll("tspan")), fills=Array.from(fT.querySelectorAll("tspan"));
       var fillOn=mode!=="none", useWipe=fillOn&&mode==="wipe", fillDur=Math.max(.4,draw*.5), stagCfg=reverse?{each:stag,from:"end"}:stag;
       function setStart(){ gsap.set(strokes,{strokeDasharray:dash,strokeDashoffset:dash}); gsap.set(fills,{opacity:useWipe?1:0}); gsap.set(wipe,{attr:{width:0}}); }
@@ -1800,6 +1813,26 @@ h1{animation:headRise 1s var(--ease) both}
       if ("IntersectionObserver" in window){ var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ sweep(card); io.unobserve(card); } }); },{threshold:.4}); io.observe(card); }
       else sweep(card);
     });
+  })();
+
+  /* touch has no hover to light a card, so on a phone the edge light orbits the card on its own
+     and breathes, after the intro sweep. Jordan 2026-08-28: the glow "isn't registering on mobile
+     how it is on desktop." Transforms of two custom properties only, paused off screen. */
+  (function(){
+    if (fine || reduced) return;
+    var cards = Array.from(document.querySelectorAll(".glow-card")); if (!cards.length) return;
+    cards.forEach(function(c){ c.classList.add("has-idle"); c.dataset.glowIdle = "58"; c.style.setProperty("--edge-proximity", 58); });
+    var live = [];
+    var io = new IntersectionObserver(function(en){ en.forEach(function(x){ var i = live.indexOf(x.target); if (x.isIntersecting && i < 0) live.push(x.target); if (!x.isIntersecting && i > -1) live.splice(i, 1); }); }, { rootMargin:"80px" });
+    cards.forEach(function(c){ io.observe(c); });
+    var t0 = performance.now();
+    (function tick(now){
+      var t = (now - t0) / 1000;
+      live.forEach(function(c){ if (c.classList.contains("sweep-active")) return;
+        c.style.setProperty("--cursor-angle", ((t * 36) % 360).toFixed(1) + "deg");
+        c.style.setProperty("--edge-proximity", (58 + 12 * Math.sin(t * 1.1)).toFixed(1)); });
+      requestAnimationFrame(tick);
+    })(t0);
   })();
 
 })();
@@ -2021,20 +2054,49 @@ h1{animation:headRise 1s var(--ease) both}
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine    = window.matchMedia("(pointer: fine)").matches;
 
+  /* the GitelCare skeleton, image coordinates with y up, placed on a measured grid 2026-08-28.
+     Names are the anatomical terms Jordan asked for: brain -> cranium, neck -> cervical spine,
+     chest -> sternum, triceps -> triceps brachii, forearms -> radius and ulna, hands -> carpals,
+     quads -> quadriceps femoris, feet -> tarsals. */
+  var DEFAULT_LANDMARKS = [
+    { n:"Cranium",            x:.660, y:.860 },
+    { n:"Cervical spine",     x:.660, y:.790 },
+    { n:"Clavicle",           x:.635, y:.765 },
+    { n:"Triceps brachii",    x:.585, y:.752, side:"L" },
+    { n:"Radius and ulna",    x:.545, y:.746, side:"L" },
+    { n:"Carpals",            x:.512, y:.744, side:"L" },
+    { n:"Sternum",            x:.660, y:.722 },
+    { n:"Triceps brachii",    x:.735, y:.752, side:"R" },
+    { n:"Radius and ulna",    x:.775, y:.746, side:"R" },
+    { n:"Carpals",            x:.808, y:.744, side:"R" },
+    { n:"Diaphragm",          x:.660, y:.655 },
+    { n:"Lumbar spine",       x:.660, y:.600 },
+    { n:"Pelvis",             x:.660, y:.545 },
+    { n:"Quadriceps femoris", x:.645, y:.450, side:"L" },
+    { n:"Patella",            x:.645, y:.345, side:"L" },
+    { n:"Tibia",              x:.647, y:.260, side:"L" },
+    { n:"Tarsals",            x:.645, y:.130, side:"L" },
+    { n:"Tarsals",            x:.680, y:.130, side:"R" },
+    { n:"Tibia",              x:.676, y:.260, side:"R" },
+    { n:"Patella",            x:.678, y:.345, side:"R" },
+    { n:"Quadriceps femoris", x:.678, y:.450, side:"R" }
+  ];
+  /* the tour: down the left arm, back through the chest, down the right arm, then the spine and
+     both legs, ending at the head. Indices into the landmark list above. */
+  var DEFAULT_TOUR = [0,1,2,3,4,5,6,7,8,9,6,10,11,12,13,14,15,16,17,18,19,20,12,11,10,6,1];
+
   var VS = "#version 300 es\nprecision highp float;const vec2 P[3]=vec2[3](vec2(-1.,-1.),vec2(3.,-1.),vec2(-1.,3.));out vec2 vUv;void main(){vec2 p=P[gl_VertexID];vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
 
   var FS = "#version 300 es\nprecision highp float;in vec2 vUv;out vec4 o;\n" +
     "uniform sampler2D uBase;uniform sampler2D uBones;uniform vec2 uRes;uniform float uAspect;uniform float uTime;\n" +
     "uniform vec2 uMouse;uniform float uRadius;uniform float uFish;uniform float uChroma;uniform float uRim;uniform float uFog;uniform float uPara;\n" +
-    "uniform vec3 uGold;uniform vec3 uGround;\n" +
+    "uniform vec3 uGold;uniform vec3 uGround;uniform vec2 uFocus;\n" +
     "const float PI=3.14159265359;const float TAU=6.28318530718;\n" +
     "mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}\n" +
     "float hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n" +
     "float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),f.y);}\n" +
     "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*vnoise(p);p=p*2.03+vec2(7.1,3.3);a*=.5;}return v;}\n" +
-    /* cover-fit the artboard uv onto an image of aspect uAspect */
-    /* the window slides toward uFocus, so a tall canvas keeps the figure in view instead of the centre */
-    "uniform vec2 uFocus;\n" +
+    /* cover-fit the artboard uv onto an image of aspect uAspect; the window slides toward uFocus so a tall canvas keeps the figure */
     "vec2 cover(vec2 uv){float ca=uRes.x/uRes.y;vec2 c=uv;if(ca<uAspect){float s=ca/uAspect;float off=clamp(uFocus.x-s*.5,0.,1.-s);c.x=off+uv.x*s;}else{float s=uAspect/ca;float off=clamp(uFocus.y-s*.5,0.,1.-s);c.y=off+uv.y*s;}return c;}\n" +
     /* the diagonal progressive blur band, rotation 0.405 turn, amount 0.34 */
     "float band(vec2 uv){vec2 pos=vec2(.5)*rot(.405*TAU);vec2 st=uv*rot(.405*TAU);float d=clamp(abs(pos.y-st.y),0.,1.);d=d<.5?2.*d*d:-1.+(4.-2.*d)*d;return .34*d;}\n" +
@@ -2046,17 +2108,11 @@ h1{animation:headRise 1s var(--ease) both}
     /* as the original: the fringe grows with distance from the lens centre AND with distance from the image centre */
     "vec3 chrom(vec2 uv,float dist,float ang){vec2 ab=(uChroma*dist)*vec2(.1*sin(ang)*(uRes.x/uRes.y),.1*cos(ang));ab*=distance(uv,vec2(.5))*2.;vec3 c=vec3(0.);\n" +
     " for(float i=1.;i<=6.;i++){vec2 off=ab*(i/6.);c.r+=texture(uBones,cover(uv-off)).r/6.;c.b+=texture(uBones,cover(uv+off)).b/6.;c.g+=texture(uBones,cover(uv+ab*((i/6.)-.5))).g/6.;}return c;}\n" +
-    "void main(){vec2 uv=vVuv();}" ;
-  /* the main body is assembled below so the reader can see it as one block */
-  FS = FS.replace("void main(){vec2 uv=vVuv();}",
     "void main(){vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 a=vec2(asp,1.);\n" +
-    /* base, with a little depth parallax toward the pointer and the diagonal blur band */
     " vec2 puv=uv+(uMouse-.5)*uPara*.02;\n" +
     " vec3 base=baseBlur(puv,band(uv));\n" +
-    /* fog: two layers of slow noise, tinted */
     " float fg=fbm(uv*a*2.2+vec2(uTime*.05,-uTime*.03))*.6+fbm(uv*a*5.+vec2(-uTime*.04,uTime*.02))*.4;\n" +
     " base+=uGold*uFog*.28*smoothstep(.35,.85,fg);\n" +
-    /* the lens */
     " vec2 uvA=uv*a;vec2 cA=uMouse*a;float R=uRadius;float d=distance(uvA,cA);\n" +
     " vec2 luvA=fisheye(uvA,cA,R);vec2 luv=luvA/a;\n" +
     " float warp=fbm(luv*a*6.+uTime*.08)-.5;luv+=warp*.006;\n" +
@@ -2066,11 +2122,10 @@ h1{animation:headRise 1s var(--ease) both}
     " float inside=1.-smoothstep(R-.002,R,d);\n" +
     " vec3 col=mix(base,xr,inside);\n" +
     " col=mix(uGround,col,.96);\n" +
-    " o=vec4(col,1.);}");
-
-  var FS_THUMB = "#version 300 es\nprecision highp float;in vec2 vUv;out vec4 o;uniform sampler2D uTex;void main(){o=texture(uTex,vUv);}";
+    " o=vec4(col,1.);}";
 
   function hex(h){ h=h.replace("#",""); return [parseInt(h.substr(0,2),16)/255,parseInt(h.substr(2,2),16)/255,parseInt(h.substr(4,2),16)/255]; }
+  function easeInOut(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
 
   function loadTex(g, src, done){
     var im = new Image();
@@ -2093,16 +2148,19 @@ h1{animation:headRise 1s var(--ease) both}
 
   function build(root){
     var d = root.dataset;
+    function jsonAttr(v, fallback){ if (!v) return fallback; try { return JSON.parse(v); } catch(e){ return fallback; } }
     var P = {
       base: d.xrBase, bones: d.xrBones, aspect: parseFloat(d.xrAspect || "0") || 0,
       radius: parseFloat(d.xrRadius || ".2"), fish: parseFloat(d.xrFisheye || ".12"), chroma: parseFloat(d.xrChroma || ".69"),
       rim: parseFloat(d.xrRim || ".2"), fog: parseFloat(d.xrFog || ".6"), para: parseFloat(d.xrParallax || "1"),
-      labels: parseInt(d.xrLabels || "6", 10), idle: d.xrIdle || "drift", gold: d.xrGold || "#C79A3C", ground: d.xrGround || "#0b0906",
-      home: (d.xrHome || ".66,.5").split(",").map(Number),
+      labels: parseInt(d.xrLabels || "3", 10), idle: d.xrIdle || "tour", gold: d.xrGold || "#C79A3C", ground: d.xrGround || "#0b0906",
+      home: (d.xrHome || ".66,.72").split(",").map(Number),
       focus: (d.xrFocus || d.xrHome || ".66,.5").split(",").map(Number),
-      figure: (d.xrFigure || ".54,.04,.78,.96").split(",").map(Number),   /* the anatomy's box in IMAGE coordinates, x0 y0 x1 y1, y up */
-      scan: parseFloat(d.xrScan || "26")                                 /* seconds for one full pass over the figure */
+      landmarks: jsonAttr(d.xrLandmarks, DEFAULT_LANDMARKS),
+      dwell: parseFloat(d.xrDwell || "2.6"), travel: parseFloat(d.xrTravel || "2.4"), reach: parseFloat(d.xrReach || "1.35")
     };
+    var tourNames = jsonAttr(d.xrTour, null);
+    var TOUR = tourNames ? tourNames.map(function(n){ var i = P.landmarks.findIndex(function(l){ return l.n === n; }); return i < 0 ? 0 : i; }) : (P.landmarks === DEFAULT_LANDMARKS ? DEFAULT_TOUR : P.landmarks.map(function(_, i){ return i; }));
     if (!P.base || !P.bones){ root.dataset.xrError = "no images"; return; }
     var gl = root.querySelector("canvas.xr-gl"), ui = root.querySelector("canvas.xr-ui");
     if (!gl){ gl=document.createElement("canvas"); gl.className="xr-gl"; root.insertBefore(gl, root.firstChild); }
@@ -2118,95 +2176,95 @@ h1{animation:headRise 1s var(--ease) both}
       var u={}; var n=g.getProgramParameter(p,g.ACTIVE_UNIFORMS); for(var i=0;i<n;i++){ var a=g.getActiveUniform(p,i); u[a.name]=g.getUniformLocation(p,a.name); }
       return { p:p, u:u };
     }
-    var pMain, pThumb;
-    try { pMain=prog(FS); pThumb=prog(FS_THUMB); } catch(e){ root.classList.add("xr-flat"); root.dataset.xrError=String(e.message||e); return; }
+    var pMain;
+    try { pMain=prog(FS); } catch(e){ root.classList.add("xr-flat"); root.dataset.xrError=String(e.message||e); return; }
 
-    var TW=48, TH=30, thumb=new Uint8Array(TW*TH*4), T=null;
-    function fbo(w,h){ var t=g.createTexture(); g.bindTexture(g.TEXTURE_2D,t); g.texImage2D(g.TEXTURE_2D,0,g.RGBA,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);
-      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
-      var f=g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER,f); g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0); g.bindFramebuffer(g.FRAMEBUFFER,null); return { f:f, t:t }; }
-    var W=0,H=0, screenTex=null;
+    var W=0,H=0;
     function size(){
       var r=root.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1, r.width<r.height ? 1 : 1.25);
       var w=Math.max(2,Math.round(r.width*dpr)), h=Math.max(2,Math.round(r.height*dpr));
       if (w===W && h===H) return; W=w; H=h; gl.width=w; gl.height=h; ui.width=w; ui.height=h;
-      if (!T) T=fbo(TW,TH);
-      if (screenTex){ g.deleteTexture(screenTex.t); g.deleteFramebuffer(screenTex.f); }
-      screenTex=fbo(w,h);
     }
     size();
     var gold=hex(P.gold), ground=hex(P.ground);
     var texBase=null, texBones=null, aspect=P.aspect||1.784, ready=0;
     gl.style.visibility="hidden"; ui.style.visibility="hidden";
+    var t0=performance.now(), frame=0, raf=0, running=false;
+    function stop(){ running=false; cancelAnimationFrame(raf); }
     function fail(why){ root.dataset.xrError = why; root.classList.add("xr-flat"); stop(); gl.remove(); ui.remove(); if (window.console) console.warn("XrayLens: " + why); }
     loadTex(g, P.base, function(t,a,why){ if(!t) return fail(why||"base image"); texBase=t; if(a&&!P.aspect) aspect=a; ready++; });
     loadTex(g, P.bones, function(t,a,why){ if(!t) return fail(why||"bones image"); texBones=t; ready++; });
 
-    /* the pointer: full tracking, eased like the original's momentum. With no pointer the lens
-       drifts across the figure on its own, which is what gives a phone the reveal. */
-    var mouse=[P.home[0],P.home[1]], target=[P.home[0],P.home[1]], hover=false, lastMove=0;
-    function onMove(x,y){ var r=root.getBoundingClientRect(); target=[(x-r.left)/r.width, 1-(y-r.top)/r.height]; hover=true; lastMove=performance.now(); }
-    root.addEventListener("pointermove", function(e){ if (e.pointerType==="mouse" || fine) onMove(e.clientX,e.clientY); }, { passive:true });
-    root.addEventListener("pointerleave", function(){ hover=false; }, { passive:true });
-    root.addEventListener("touchmove", function(e){ var t=e.touches[0]; if(t) onMove(t.clientX,t.clientY); }, { passive:true });
-    root.addEventListener("touchend", function(){ hover=false; }, { passive:true });
-    /* where the figure sits on THIS canvas: a tall canvas windows the image around uFocus, so the
-       figure lands near the centre and the lens home moves with it, with a smaller drift */
     /* where a point of the IMAGE lands on THIS canvas, through the same cover-fit the shader uses */
     function toCanvas(ix, iy){
       var ca=W/H;
       if (ca<aspect){ var sc=ca/aspect, off=Math.min(Math.max(P.focus[0]-sc*.5,0),1-sc); return [ (ix-off)/sc, iy ]; }
       var sy=aspect/ca, offy=Math.min(Math.max(P.focus[1]-sy*.5,0),1-sy); return [ ix, (iy-offy)/sy ];
     }
-    function portrait(){ return W/H < 1; }
     function homeNow(){ return toCanvas(P.home[0], P.home[1]); }
-    /* the scan: a slow figure-of-eight that visits the whole anatomy, head to feet and hand to hand,
-       inside the figure box. Same path on desktop and phone; a pointer on desktop takes over
-       while it hovers and the scan resumes four seconds after it leaves. */
-    function drift(t){
-      var f=P.figure, w=t*(2*Math.PI/P.scan);
-      var ix=(f[0]+f[2])/2 + (f[2]-f[0])/2*Math.sin(w)*.9;
-      var iy=(f[1]+f[3])/2 + (f[3]-f[1])/2*Math.sin(2*w+.6)*.82;
-      return toCanvas(ix, iy);
+
+    /* the tour: rest on a landmark, travel to the next, rest again. Slow on purpose: Jordan
+       2026-08-28, "the numbers are going way too fast." */
+    var step = P.dwell + P.travel, period = step * TOUR.length;
+    function tourPoint(t){
+      var u = (t % period + period) % period, i = Math.floor(u / step), k = u - i*step;
+      var A = P.landmarks[TOUR[i]], B = P.landmarks[TOUR[(i+1) % TOUR.length]];
+      var f = k <= P.dwell ? 0 : easeInOut((k - P.dwell) / P.travel);
+      return toCanvas(A.x + (B.x - A.x)*f, A.y + (B.y - A.y)*f);
     }
 
-    /* the tracker, same method as the gold field: eight persistent bright spots off a thumbnail */
-    var slots=[]; for (var i=0;i<8;i++) slots.push({ x:-1,y:-1,v:0,tx:0,ty:0,alive:false });
-    function track(){
-      g.bindFramebuffer(g.FRAMEBUFFER,T.f); g.readPixels(0,0,TW,TH,g.RGBA,g.UNSIGNED_BYTE,thumb); g.bindFramebuffer(g.FRAMEBUFFER,null);
-      var peaks=[]; for (var y=1;y<TH-1;y++) for (var x=1;x<TW-1;x++){
-        var i=(y*TW+x)*4, v=(thumb[i]*.299+thumb[i+1]*.587+thumb[i+2]*.114)/255; if (v<.42) continue;
-        var ok=true; for (var dy=-1;dy<=1&&ok;dy++) for (var dx=-1;dx<=1;dx++){ if(!dx&&!dy) continue; var j=((y+dy)*TW+(x+dx))*4; if ((thumb[j]*.299+thumb[j+1]*.587+thumb[j+2]*.114)/255>v){ ok=false; break; } }
-        if (ok) peaks.push({ x:(x+.5)/TW, y:1-(y+.5)/TH, v:v }); }
-      peaks.sort(function(a,b){ return b.v-a.v; });
-      var picked=[]; for (var k=0;k<peaks.length&&picked.length<P.labels;k++){ var p=peaks[k], far=true; for (var m=0;m<picked.length;m++){ if (Math.hypot((p.x-picked[m].x)*1.6,p.y-picked[m].y)<.12){ far=false; break; } } if (far) picked.push(p); }
-      var used=[];
-      slots.forEach(function(s){ if(!s.alive) return; var best=-1,bd=.14; picked.forEach(function(p,i){ if(used.indexOf(i)>-1) return; var dd=Math.hypot((p.x-s.tx)*1.6,p.y-s.ty); if(dd<bd){bd=dd;best=i;} }); if(best>-1){ used.push(best); s.tx=picked[best].x; s.ty=picked[best].y; s.v=picked[best].v; } else s.alive=false; });
-      picked.forEach(function(p,i){ if(used.indexOf(i)>-1) return; for (var q=0;q<slots.length;q++){ if(!slots[q].alive){ slots[q]={ x:p.x,y:p.y,tx:p.x,ty:p.y,v:p.v,alive:true }; break; } } });
+    /* the pointer: a fine pointer takes the lens over while it hovers, with the original's easing */
+    var mouse=[.5,.5], target=null, hover=false, lastMove=0, started=false;
+    function onMove(x,y){ var r=root.getBoundingClientRect(); target=[(x-r.left)/r.width, 1-(y-r.top)/r.height]; hover=true; lastMove=performance.now(); }
+    if (fine){
+      root.addEventListener("pointermove", function(e){ if (e.pointerType==="mouse") onMove(e.clientX,e.clientY); }, { passive:true });
+      root.addEventListener("pointerleave", function(){ hover=false; }, { passive:true });
     }
-    function drawUI(){
+
+    /* the labels: every landmark within reach of the lens is named, up to P.labels at once, and
+       each one fades over 700 ms rather than snapping */
+    var alpha = P.landmarks.map(function(){ return 0; }), lastNow = 0;
+    function drawUI(now, cx, cy){
+      var dt = lastNow ? Math.min(.05, (now - lastNow)/1000) : 0; lastNow = now;
       ctx.clearRect(0,0,W,H);
-      var live=slots.filter(function(s){ return s.alive; }); if(!live.length) return;
-      var asp=W/H; ctx.strokeStyle=P.gold; ctx.fillStyle="#F8F1D4"; ctx.globalAlpha=.85; ctx.lineWidth=Math.max(1,H*.0011);
-      var pts=live.map(function(s){ s.x+=(s.tx-s.x)*.12; s.y+=(s.ty-s.y)*.12; return { X:s.x*W, Y:(1-s.y)*H, v:s.v, ax:s.x*asp, ay:s.y }; });
-      ctx.setLineDash([H*.004,H*.008]);
-      for (var i=0;i<pts.length&&pts.length>1;i++){ var a=pts[i], b=pts[(i+1)%pts.length]; if (Math.hypot(a.ax-b.ax,a.ay-b.ay)>.5) continue; ctx.beginPath(); ctx.moveTo(a.X,a.Y); ctx.lineTo(b.X,b.Y); ctx.stroke(); }
-      ctx.setLineDash([]);
-      var r=H*.004, fs=Math.round(H*.016); ctx.font=fs+"px ui-monospace, Menlo, Consolas, monospace"; ctx.textBaseline="top";
-      pts.forEach(function(p){ ctx.beginPath(); ctx.arc(p.X,p.Y,r*1.4,0,Math.PI*2); ctx.stroke(); ctx.fillText(String(Math.round(p.v*100))+"."+String(Math.round(p.v*10000)%100).padStart(2,"0"), p.X+r*3, p.Y+r*1.5); });
-      ctx.globalAlpha=1;
+      var asp=W/H, R=P.radius, reach=R*P.reach;
+      var cands = P.landmarks.map(function(l, i){ var c=toCanvas(l.x,l.y); var dd=Math.hypot((c[0]-cx)*asp, c[1]-cy); return { i:i, c:c, d:dd }; })
+        .filter(function(o){ return o.d <= reach && o.c[0] > -.02 && o.c[0] < 1.02 && o.c[1] > -.02 && o.c[1] < 1.02; })
+        .sort(function(a,b){ return a.d-b.d; }).slice(0, P.labels);
+      var on = {}; cands.forEach(function(o){ on[o.i] = true; });
+      var fs = Math.round(Math.max(11, H*.017)), rr = Math.max(2.5, H*.0045);
+      ctx.font = "500 " + fs + "px Manrope, ui-sans-serif, system-ui, sans-serif"; ctx.textBaseline = "middle";
+      ctx.lineWidth = Math.max(1, H*.0011);
+      P.landmarks.forEach(function(l, i){
+        var goal = on[i] ? 1 : 0; alpha[i] += (goal - alpha[i]) * Math.min(1, dt / .7 * 1.6);
+        if (alpha[i] < .01) return;
+        var c = toCanvas(l.x, l.y), X = c[0]*W, Y = (1-c[1])*H;
+        var right = (l.side !== "L") && !(l.side === undefined && c[0] > .82);
+        if (l.side === "R" && c[0] > .82) right = false;
+        var lead = Math.max(26, W*.03), tx = right ? X + lead : X - lead;
+        ctx.globalAlpha = alpha[i] * .95;
+        ctx.strokeStyle = P.gold; ctx.fillStyle = "#F8F1D4";
+        ctx.beginPath(); ctx.arc(X, Y, rr*1.3, 0, Math.PI*2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(X, Y, rr*.45, 0, Math.PI*2); ctx.fill();
+        ctx.setLineDash([H*.004, H*.006]); ctx.beginPath(); ctx.moveTo(X + (right? rr*2 : -rr*2), Y); ctx.lineTo(tx - (right? 6 : -6), Y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.textAlign = right ? "left" : "right";
+        var label = l.n.toUpperCase();
+        ctx.fillStyle = "rgba(7,7,7,.55)"; var tw = ctx.measureText(label).width;
+        ctx.fillRect(right ? tx-4 : tx-tw-4, Y - fs*.7, tw + 8, fs*1.4);
+        ctx.fillStyle = "#F8F1D4"; ctx.fillText(label, tx, Y);
+      });
+      ctx.globalAlpha = 1;
     }
 
-    var t0=performance.now(), frame=0, raf=0, running=false;
-    function stop(){ running=false; cancelAnimationFrame(raf); }
     function draw(now){
       if (ready<2 || !texBase || !texBones) return;
       if (gl.style.visibility==="hidden"){ gl.style.visibility=""; ui.style.visibility=""; }
       var t=(now-t0)/1000;
-      var goal = (hover && now-lastMove<4000) ? target : (P.idle==="drift" && !reduced ? drift(t) : homeNow());
+      var goal = (hover && target && now-lastMove<4000) ? target : (P.idle==="tour" && !reduced ? tourPoint(t) : homeNow());
+      if (!started){ mouse=[goal[0],goal[1]]; started=true; }
       mouse[0]+=(goal[0]-mouse[0])*.07; mouse[1]+=(goal[1]-mouse[1])*.07;
       g.disable(g.DEPTH_TEST); g.disable(g.BLEND);
-      g.bindFramebuffer(g.FRAMEBUFFER,screenTex.f); g.viewport(0,0,W,H); g.useProgram(pMain.p);
+      g.bindFramebuffer(g.FRAMEBUFFER,null); g.viewport(0,0,W,H); g.useProgram(pMain.p);
       g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D,texBase); g.uniform1i(pMain.u.uBase,0);
       g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D,texBones); g.uniform1i(pMain.u.uBones,1);
       g.uniform2f(pMain.u.uRes,W,H); g.uniform1f(pMain.u.uAspect,aspect); g.uniform1f(pMain.u.uTime,t);
@@ -2214,15 +2272,7 @@ h1{animation:headRise 1s var(--ease) both}
       g.uniform1f(pMain.u.uChroma,P.chroma); g.uniform1f(pMain.u.uRim,P.rim); g.uniform1f(pMain.u.uFog,P.fog); g.uniform1f(pMain.u.uPara,P.para);
       g.uniform3fv(pMain.u.uGold,gold); g.uniform3fv(pMain.u.uGround,ground); g.uniform2f(pMain.u.uFocus,P.focus[0],P.focus[1]);
       g.drawArrays(g.TRIANGLES,0,3);
-      /* to screen */
-      g.bindFramebuffer(g.FRAMEBUFFER,null); g.viewport(0,0,W,H); g.useProgram(pThumb.p);
-      g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D,screenTex.t); g.uniform1i(pThumb.u.uTex,0); g.drawArrays(g.TRIANGLES,0,3);
-      var showLabels = P.labels>0 && !portrait();
-      if (!showLabels && frame%30===0) ctx.clearRect(0,0,W,H);
-      if (showLabels && (frame%4===0 || frame<2)){
-        g.bindFramebuffer(g.FRAMEBUFFER,T.f); g.viewport(0,0,TW,TH); g.drawArrays(g.TRIANGLES,0,3); track(); g.bindFramebuffer(g.FRAMEBUFFER,null);
-      }
-      if (showLabels) drawUI();
+      if (P.labels>0) drawUI(now, mouse[0], mouse[1]);
       frame++;
     }
     function loop(now){ if(!running) return; draw(now); raf=requestAnimationFrame(loop); }
@@ -2236,7 +2286,7 @@ h1{animation:headRise 1s var(--ease) both}
     root.dataset.xrReady="1";
   }
   function rebuild(root){ if (root.__xr) root.__xr.stop(); root.querySelectorAll("canvas").forEach(function(c){ c.remove(); }); root.__xr=null; build(root); }
-  window.XrayLens = { build:build, rebuild:rebuild };
+  window.XrayLens = { build:build, rebuild:rebuild, LANDMARKS:DEFAULT_LANDMARKS };
   document.querySelectorAll("[data-xr]").forEach(build);
 })();
 </script>
