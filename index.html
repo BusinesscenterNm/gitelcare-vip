@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>VIP Guest Pass | GitelCare Longevity Center</title>
-<meta name="description" content="You have been invited to GitelCare Longevity Center in Hollywood, Florida for 1 complimentary G3 Longevity Assessment, reviewed by a physician.">
+<title>Complimentary G3 Longevity Assessment | GitelCare</title>
+<meta name="description" content="A complimentary G3 Longevity Assessment at GitelCare Longevity Center, Hollywood FL, by invitation only. Three assessments and one physician-reviewed roadmap.">
 <link rel="canonical" href="https://www.gitelcare.com/vip">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, nofollow">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GitelCare Longevity Center">
-<meta property="og:title" content="VIP Guest Pass | GitelCare Longevity Center">
-<meta property="og:description" content="One complimentary G3 Longevity Assessment, by invitation only. Body composition, cardiovascular and performance testing, and a personalized roadmap reviewed by a physician.">
+<meta property="og:title" content="Discover What Your Health Looks Like Beyond the Routine Physical">
+<meta property="og:description" content="One complimentary G3 Longevity Assessment, by invitation only. Body composition, cardiovascular and performance testing, and one physician-reviewed roadmap.">
 <meta property="og:url" content="https://www.gitelcare.com/vip">
 <meta property="og:image" content="https://www.gitelcare.com/vip/assets/card-front-v2.webp">
 <meta property="og:image:alt" content="The GitelCare VIP Guest Pass, a black card with a gold border and gold lettering.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VIP Guest Pass | GitelCare Longevity Center">
+<meta name="twitter:title" content="Discover What Your Health Looks Like Beyond the Routine Physical">
 <meta name="twitter:description" content="One complimentary G3 Longevity Assessment, by invitation only.">
 <meta name="twitter:image" content="https://www.gitelcare.com/vip/assets/card-front-v2.webp">
 <meta name="theme-color" content="#070707">
@@ -80,7 +80,7 @@
   PAGE-TYPE: landing page, navigation deliberately stripped, one goal
   MOODBOARD: n/a - waived by Jordan 2026-08-27, stated not silent. Palette still measured off the client cards and the reference sweep still run in full.
   METRIC: booked G3 Longevity Assessments, counted as GoHighLevel submissions carrying an invitation code
-  GOAL: the guest claims the complimentary visit, by form or by phone
+  GOAL: the guest claims the complimentary assessment on this page, by form or by phone; the team completes scheduling (Dr. Gitelmaker, revision brief item 4)
 
   STYLE: zendaya
   STAR: Jordan's X RAY RUNNER scene, R1bx1ZINbFQjA9U6SxaP, rebuilt clean-room as our own WebGL2 lens behind the hero copy in the card gold: a soft gold body and, inside the lens that follows the pointer, the skeleton, with fisheye, chromatic fringe, rim light, fog, parallax and tracked readings re-implemented from the pulled scene's own parameters. No Unicorn code on the page. The headline folds in and then shines (ShinyText). The pass sits beside the form, where the claim happens
@@ -336,11 +336,12 @@ section{position:relative;padding-block:var(--s8)}
    TYPE
    ============================================================ */
 h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.6rem,8.4vw,4.4rem);line-height:.98;letter-spacing:-.025em;font-weight:500}
+h1{font-size:clamp(2.45rem,6.4vw,3.8rem);line-height:1.02;letter-spacing:-.025em;font-weight:500}
 h2{font-size:clamp(1.9rem,4.8vw,2.9rem);line-height:1.04;letter-spacing:-.02em;font-weight:500}
 h3{font-size:var(--t-lg);line-height:1.24;letter-spacing:-.01em}
 p{margin:0 0 var(--s3);max-width:66ch;text-wrap:pretty}
 .lede{font-size:var(--t-lg);line-height:1.55;color:var(--ink-2);max-width:60ch}
+.lede-strong{color:var(--ink);font-weight:600;margin-top:calc(var(--s3) * -1)}
 .gold-i{font-style:italic;color:var(--gold-bright)}
 
 .eyebrow{
@@ -571,6 +572,7 @@ p{margin:0 0 var(--s3);max-width:66ch;text-wrap:pretty}
   background:linear-gradient(160deg,rgba(220,199,136,.10),transparent 55%);
   opacity:0;transition:opacity .4s var(--ease);
 }
+.confirm-note{text-align:center;color:var(--ink-4);font-size:var(--t-sm);margin:var(--s5) auto 0;max-width:60ch}
 .inc-card:hover,.inc-card:focus-within{transform:translateY(-6px);border-color:var(--line-2)}
 .inc-card:hover::before,.inc-card:focus-within::before{opacity:1}
 /* The four source icons have different aspect ratios (300/362/236/272 tall at 260 wide),
@@ -720,7 +722,7 @@ fieldset{border:0;padding:0;margin:0 0 var(--s4)}
 .thanks img{width:72px;margin:0 auto var(--s4)}
 
 /* ============================================================
-   BOOKING · reserved for the Athena embed
+   AFTER YOU CLAIM · the closing field (the Athena embed was removed 29 Aug 2026, revision item 4)
    ============================================================ */
 .booking-slot{
   border:1px dashed var(--line-2);border-radius:3px;padding:var(--s6);text-align:center;
@@ -1025,12 +1027,16 @@ h1{animation:headRise 1s var(--ease) both}
       <div class="hero-copy">
         <p class="eyebrow">By Invitation Only</p>
 
-        <h1 data-fold="char" data-fold-trigger="mount" data-fold-stagger=".04" data-fold-duration=".7" data-shiny data-shiny-color="#D2A548" data-shiny-shine="#FBF6E4" data-shiny-speed="2.6" data-shiny-delay="1.8">You Have Been <span class="gold-i">Invited.</span></h1>
+        <h1 data-fold="word" data-fold-trigger="mount" data-fold-stagger=".07" data-fold-duration=".7" data-shiny data-shiny-color="#D2A548" data-shiny-shine="#FBF6E4" data-shiny-speed="2.6" data-shiny-delay="1.8">
+          Discover What Your Health Looks Like <span class="gold-i">Beyond the Routine Physical.</span>
+        </h1>
 
         <p class="lede" data-rise style="margin-top:var(--s4)">
-          GitelCare is a physician-led longevity center. We are selectively giving a few local
-          luxury partners the ability to invite their best clients, residents and members into
-          G3 for a complimentary VIP longevity assessment.
+          You’ve been invited to experience a complimentary G3 Longevity Assessment at
+          GitelCare Longevity Center.
+        </p>
+        <p class="lede lede-strong" data-rise>
+          Body composition. Cardiovascular health. Physical performance. One physician-reviewed roadmap.
         </p>
 
         <!-- PROOF above the fold, taken from Fountain Life -->
@@ -1042,7 +1048,7 @@ h1{animation:headRise 1s var(--ease) both}
 
         <div class="cta-row" data-rise>
           <a class="btn btn-primary btn-lg" href="#claim-form" data-hot data-scroll-to-form>
-            Discover Your G3 Longevity Score
+            Claim Your Complimentary Assessment
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg>
           </a>
           <a class="hero-alt" href="tel:+13057710034" data-hot>
@@ -1073,31 +1079,35 @@ h1{animation:headRise 1s var(--ease) both}
         What happens at <span class="gold-i">your assessment?</span>
       </h2>
       <p style="text-align:center;margin:0 auto var(--s7);color:var(--ink-3)">
-        4 measurements, 1 visit, 0 cost. Complimentary for invited guests, with nothing to pay and nothing to sign up for.
+        3 assessments. 1 physician-reviewed roadmap. $0 for invited guests, with nothing to pay and nothing to join.
       </p>
 
       <div class="inc-grid">
         <div class="inc-card" data-rise>
           <div class="inc-ico"><img src="assets/icon-physicals.png" alt="" width="260" height="300" aria-hidden="true"></div>
-          <h3>Body Composition</h3>
-          <p>A precise reading of muscle, fat and distribution, rather than a number on a scale.</p>
+          <h3>Body Composition Analysis</h3>
+          <!-- CLINICAL-CONFIRM: exact metrics and the device (bioimpedance or DEXA) to be confirmed by the clinical team -->
+          <p>Lean mass, body fat and where it sits, read with clinical equipment rather than a bathroom scale.</p>
         </div>
         <div class="inc-card" data-rise>
           <div class="inc-ico"><img src="assets/icon-preventive.png" alt="" width="260" height="362" aria-hidden="true"></div>
-          <h3>Cardiovascular Testing</h3>
-          <p>How your heart and circulation are performing today, measured rather than estimated.</p>
+          <h3>Cardiovascular and Vascular Screening</h3>
+          <!-- CLINICAL-CONFIRM: which of resting heart rate, blood pressure, and any vascular screening are performed at the complimentary visit -->
+          <p>Resting heart rate, blood pressure and a vascular screening, measured on the day rather than estimated.</p>
         </div>
         <div class="inc-card" data-rise>
           <div class="inc-ico"><img src="assets/icon-peptides.png" alt="" width="260" height="236" aria-hidden="true"></div>
-          <h3>Performance Testing</h3>
-          <p>Where your capacity sits now, so progress has somewhere to be measured from.</p>
+          <h3>Physical Performance Testing</h3>
+          <!-- CLINICAL-CONFIRM: the strength, mobility and capacity tests actually performed -->
+          <p>Strength, mobility and functional capacity, so progress has a real starting point.</p>
         </div>
         <div class="inc-card" data-rise>
           <div class="inc-ico"><img src="assets/icon-aesthetics.png" alt="" width="260" height="272" aria-hidden="true"></div>
-          <h3>Your Personal Roadmap</h3>
-          <p>Reviewed with you by a physician, built around the goal you tell us matters most.</p>
+          <h3>Your Physician-Reviewed Roadmap</h3>
+          <p>Built around the goal you tell us matters most, with Dr. Gitelmaker overseeing the G3 assessment program.</p>
         </div>
       </div>
+      <p class="confirm-note">The clinical team confirms the exact measurements at your visit. This is a screening, not a diagnosis.</p>
     </div>
   </section>
 
@@ -1105,24 +1115,25 @@ h1{animation:headRise 1s var(--ease) both}
   <section id="how" class="band-c">
     <div class="wrap">
       <div class="rule-spark" aria-hidden="true"><i></i></div>
-      <p class="eyebrow">How It Works</p>
-      <h2 data-fold="word" data-fold-hinge="bottom" data-fold-trigger="loop" data-fold-loop="7" style="margin-bottom:var(--s7)">How long does it <span class="gold-i">take?</span></h2>
+      <p class="eyebrow">Three Steps</p>
+      <!-- Dr. Gitelmaker, item 3: no visit duration is promised until the clinical team confirms one. CLINICAL-CONFIRM: "Plan on approximately 45 to 60 minutes" if accurate. -->
+      <h2 data-fold="word" data-fold-hinge="bottom" data-fold-trigger="loop" data-fold-loop="7" style="margin-bottom:var(--s7)">How Your VIP Visit <span class="gold-i">Works</span></h2>
 
       <ol class="steps">
         <li class="step" data-rise>
           <span class="step-num" aria-hidden="true">01</span>
-          <h3>Claim your pass</h3>
-          <p>Fill in the 5 field form below, or call the practice directly. We only ask who invited you and what you would like to focus on.</p>
+          <h3>Claim your assessment</h3>
+          <p>Fill in the short form below, or call the practice directly. We ask who invited you and what you would like to focus on.</p>
         </li>
         <li class="step" data-rise>
           <span class="step-num" aria-hidden="true">02</span>
-          <h3>We confirm your time</h3>
-          <p>Our team contacts you to arrange a time that suits you, usually within 1 business day.</p>
+          <h3>We arrange your time</h3>
+          <p>Our team calls or texts you to arrange a time that suits you, usually within 1 business day.</p>
         </li>
         <li class="step" data-rise>
           <span class="step-num" aria-hidden="true">03</span>
           <h3>Attend your assessment</h3>
-          <p>You spend your visit with the clinical team, then review your roadmap with a physician.</p>
+          <p>You spend the visit with the clinical team, then receive your physician-reviewed roadmap.</p>
         </li>
       </ol>
     </div>
@@ -1137,14 +1148,14 @@ h1{animation:headRise 1s var(--ease) both}
           <p class="eyebrow">Your Physician</p>
           <h2 style="margin-bottom:var(--s3)"><span class="creed-line" data-stroke="Dimitri Gitelmaker, MD" data-stroke-size="64" data-stroke-trigger="loop" data-stroke-loop="8" data-stroke-font="Zodiak" data-stroke-weight="500" data-stroke-spacing="-1" data-stroke-color="#DCC788" data-stroke-fill="#EFEFEF" data-stroke-fill-mode="fade">Dimitri Gitelmaker, MD</span></h2>
           <p style="color:var(--ink-2);margin-bottom:0">
-            Every G3 assessment is reviewed by Dr. Gitelmaker personally. You are not handed a
-            printout and sent home.
+            Your results are physician-reviewed, with Dr. Gitelmaker overseeing the G3 assessment
+            program. You are not handed a printout and sent home.
           </p>
         </div>
         <ul class="creds" data-rise>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2L5.3 12l-1.4 1.4 5.6 5.6 12-12-1.4-1.4z"/></svg>Board certified in Internal Medicine</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2L5.3 12l-1.4 1.4 5.6 5.6 12-12-1.4-1.4z"/></svg>Board certified in Obesity Medicine</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2L5.3 12l-1.4 1.4 5.6 5.6 12-12-1.4-1.4z"/></svg>MDVIP affiliated concierge practice</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2L5.3 12l-1.4 1.4 5.6 5.6 12-12-1.4-1.4z"/></svg>MDVIP affiliated</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>3800 S Ocean Dr, Unit G3, Hollywood, Florida</li>
         </ul>
       </div>
@@ -1185,7 +1196,7 @@ h1{animation:headRise 1s var(--ease) both}
           <img src="assets/logo-mark-v2.png" alt="" aria-hidden="true" width="340" height="390">
           <h3 style="margin-bottom:12px">Your pass is claimed.</h3>
           <p style="margin-inline:auto;color:var(--ink-3)">
-            Our team will call you to arrange your visit, usually within 1 business day. If you
+            Our team will call or text you to arrange your visit, usually within 1 business day. If you
             would rather speak to someone now, the practice is on
             <a class="lnk" href="tel:+13057710034">(305) 771-0034</a>.
           </p>
@@ -1260,7 +1271,7 @@ h1{animation:headRise 1s var(--ease) both}
 
           <button type="submit" class="btn btn-primary btn-lg" id="submitBtn" style="width:100%" data-hot>
             <span class="btn-spin" aria-hidden="true"></span>
-            <span class="btn-label">Claim My Complimentary Visit</span>
+            <span class="btn-label">Claim Your Complimentary Assessment</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg>
           </button>
 
@@ -1281,37 +1292,21 @@ h1{animation:headRise 1s var(--ease) both}
     </div>
   </section>
 
-  <!-- ============ BOOKING · reserved for Athena ============ -->
+  <!-- ============ AFTER YOU CLAIM · Dr. Gitelmaker, item 4: the team completes scheduling.
+       The Athena self-booking card was removed 29 Aug 2026; a premium prospect is not sent into a
+       generic external scheduler. The field stays as the closing statement. ============ -->
   <section id="booking" class="band-c">
     <div class="wrap">
       <div class="rule-spark" aria-hidden="true"><i></i></div>
-      <p class="eyebrow centred" style="justify-content:center">Book Directly</p>
-      <h2 class="vh">Pick your own time.</h2>
+      <p class="eyebrow centred" style="justify-content:center">After You Claim</p>
+      <h2 class="vh">We handle the rest.</h2>
     </div>
-    <!-- the booking field: Jordan's Automations scene rebuilt clean-room in our own WebGL2, so no
+    <!-- the closing field: Jordan's Automations scene rebuilt clean-room in our own WebGL2, so no
          Unicorn runtime, no watermark, gold, and a touch calmer. Banked as gold-automations-native. -->
     <div class="us-wide gf" id="bookingScene" data-gf data-gf-intensity=".55" data-gf-color="#C79A3C" data-gf-hi="#F8F1D4" data-gf-speed=".5" data-gf-labels="6" data-gf-calm="1" aria-hidden="true">
       <div class="gf-words">
-        <p class="gf-h">Pick your own time.</p>
-        <p class="gf-p">The practice calendar is open below. Choose the day that suits you.</p>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="booking-slot glow-card" data-rise data-glow-sweep>
-        <span class="edge-light glow-layer" aria-hidden="true"></span>
-        <div class="glow-inner">
-          <p class="athena-lead">Choose a day and time on the practice calendar. Pick <strong>New patient</strong>, then the visit reason, and the open days light up.</p>
-          <a class="btn btn-primary btn-lg athena-cta" href="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" target="_blank" rel="noopener">
-            Open the practice calendar
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14zM5 5h6v2H7v10h10v-4h2v6H5z"/></svg>
-          </a>
-          <div class="athena">
-            <iframe src="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" title="Book your GitelCare assessment on the practice calendar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
-          <p class="athena-alt">Rather book in a full window, or the calendar did not load?
-            <a class="lnk" href="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" target="_blank" rel="noopener">Open the scheduler</a>
-            or call <a class="lnk" href="tel:+13057710034">(305) 771-0034</a>.</p>
-        </div>
+        <p class="gf-h">We handle the rest.</p>
+        <p class="gf-p">Claim your assessment above. Our team calls or texts you, usually within 1 business day, and books your visit around your schedule.</p>
       </div>
     </div>
   </section>
@@ -1566,15 +1561,13 @@ h1{animation:headRise 1s var(--ease) both}
   var thanks = document.getElementById("thanks");
 
   /* Writes the message under the button and brings it into view. With acts=true it also offers
-     the two paths that work today: the practice calendar (Athena, verified into their pipeline)
-     and a call. The markup is fixed text from this file, never user input. */
+     the path that works today: a call. Dr. Gitelmaker, item 4: no external scheduler. The markup is fixed text from this file, never user input. */
   function say(msg, acts){
     status.textContent = "";
     var p = document.createElement("p"); p.textContent = msg; status.appendChild(p);
     if (acts){
       var row = document.createElement("div"); row.className = "acts";
-      row.innerHTML = '<a class="btn btn-primary" href="https://consumer.scheduling.athena.io/?locationId=30586-1&amp;practitionerId=30586-1" target="_blank" rel="noopener">Open the practice calendar</a>' +
-                      '<a class="btn btn-ghost" href="tel:+13057710034">Call (305) 771-0034</a>';
+      row.innerHTML = '<a class="btn btn-primary" href="tel:+13057710034">Call (305) 771-0034</a>';
       status.appendChild(row);
     }
     status.classList.add("on");
@@ -1589,7 +1582,7 @@ h1{animation:headRise 1s var(--ease) both}
     if (!validate()) return;
 
     if (!CONFIG.ghlEndpoint){
-      say("Our online form is not connected yet. Book your time on the practice calendar now, or call us and we will book you straight in.", true);
+      say("Our online form is not connected yet. Call us and we will book you straight in.", true);
       return;
     }
 
@@ -1622,8 +1615,8 @@ h1{animation:headRise 1s var(--ease) both}
     })
     .catch(function(){
       btn.removeAttribute("aria-busy");
-      btn.querySelector(".btn-label").textContent = "Claim My Complimentary Visit";
-      say("We could not send that just now. Book your time on the practice calendar, or call us and we will book you straight in.", true);
+      btn.querySelector(".btn-label").textContent = "Claim Your Complimentary Assessment";
+      say("We could not send that just now. Call us and we will book you straight in.", true);
     });
   });
 
