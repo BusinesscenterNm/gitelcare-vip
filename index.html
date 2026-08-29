@@ -785,7 +785,7 @@ footer{padding-block:var(--s6);border-top:1px solid var(--line);background:rgba(
    BORDER GLOW · React Bits port (components/09-borders/border-glow.html)
    ============================================================ */
 :root{--glow-h:42;--glow-s:62%;--glow-l:72%;--glow-c1:#A1741F;--glow-c2:#DCC788;--glow-c3:#F8F1D4;
-      --glow-bg:rgba(16,16,16,.78);--glow-radius:4px;--glow-pad:40px;--glow-cone:25;--glow-edge:30;--glow-fill:.42}
+      --glow-bg:rgba(14,14,14,.9);--glow-radius:4px;--glow-pad:40px;--glow-cone:25;--glow-edge:30;--glow-fill:.42}
 .glow-card{
   --edge-proximity:0;--cursor-angle:45deg;--edge-sensitivity:var(--glow-edge);
   --color-sensitivity:calc(var(--edge-sensitivity) + 20);
@@ -807,39 +807,47 @@ footer{padding-block:var(--s6);border-top:1px solid var(--line);background:rgba(
   position:relative;border-radius:var(--glow-radius);isolation:isolate;
   transform:translate3d(0,0,.01px);display:grid;
   border:1px solid var(--line-2);background:var(--glow-bg);overflow:visible;
-  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
 }
-.glow-card::before,.glow-card::after,.glow-card>.edge-light{content:"";position:absolute;inset:0;border-radius:inherit;transition:opacity .25s ease-out;z-index:-1}
-.glow-card:not(:hover):not(.sweep-active):not(.has-idle)::before,.glow-card:not(:hover):not(.sweep-active):not(.has-idle)::after,.glow-card:not(:hover):not(.sweep-active):not(.has-idle)>.edge-light{opacity:0;transition:opacity .75s ease-in-out}
-.glow-card::before{
+/* v4.7 · transform-only glow. Three layers, each a square (--glow-d, the card's diagonal plus
+   the ring's glow) that rotates by transform and carries a STATIC conic mask, with the card-shaped
+   fill counter-rotated inside so it stays upright. Nothing here repaints when the angle moves;
+   the compositor rotates two pre-painted textures. The old version masked the fills with a conic
+   gradient that read the angle, so every frame re-rasterised eight mask layers. */
+.glow-fx{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1;pointer-events:none}
+.glow-fx.ring{overflow:visible;z-index:1}
+/* sizes, rotation and opacity are written inline by the script, onto these six elements only,
+   because a custom property set on the card re-styles every descendant of the card each frame */
+.glow-rot{position:absolute;left:50%;top:50%;will-change:transform}
+.glow-fill{position:absolute;left:50%;top:50%;border-radius:var(--glow-radius);opacity:0;will-change:transform,opacity;transition:opacity .25s ease-out}
+/* 1 · the cone of mesh colour aimed at the pointer (the original ::before) */
+.glow-fx.cone .glow-rot{
+  mask-image:conic-gradient(from 0deg at center,black calc(var(--glow-cone) * 1%),transparent calc((var(--glow-cone) + 15) * 1%),transparent calc((100 - var(--glow-cone) - 15) * 1%),black calc((100 - var(--glow-cone)) * 1%));
+  -webkit-mask-image:conic-gradient(from 0deg at center,black calc(var(--glow-cone) * 1%),transparent calc((var(--glow-cone) + 15) * 1%),transparent calc((100 - var(--glow-cone) - 15) * 1%),black calc((100 - var(--glow-cone)) * 1%))}
+.glow-fx.cone .glow-fill{
   border:1px solid transparent;
   background:linear-gradient(var(--overlay) 0 100%) padding-box,linear-gradient(rgba(255,255,255,0) 0 100%) border-box,
     var(--g1) border-box,var(--g2) border-box,var(--g3) border-box,var(--g4) border-box,var(--g5) border-box,var(--g6) border-box,var(--g7) border-box,var(--gbase) border-box;
-  opacity:calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
-  mask-image:conic-gradient(from var(--cursor-angle) at center,black calc(var(--glow-cone) * 1%),transparent calc((var(--glow-cone) + 15) * 1%),transparent calc((100 - var(--glow-cone) - 15) * 1%),black calc((100 - var(--glow-cone)) * 1%));
-  -webkit-mask-image:conic-gradient(from var(--cursor-angle) at center,black calc(var(--glow-cone) * 1%),transparent calc((var(--glow-cone) + 15) * 1%),transparent calc((100 - var(--glow-cone) - 15) * 1%),black calc((100 - var(--glow-cone)) * 1%));
 }
-.glow-card::after{
+/* 2 · the soft-light wash in a narrow wedge, with the five spots cut out (the original ::after) */
+.glow-fx.spot .glow-rot{
+  mask-image:conic-gradient(from 0deg at center,black 0 5%,transparent 15%,transparent 85%,black 95%);
+  -webkit-mask-image:conic-gradient(from 0deg at center,black 0 5%,transparent 15%,transparent 85%,black 95%);
+  mix-blend-mode:soft-light}
+.glow-fx.spot .glow-fill{
   border:1px solid transparent;
   background:var(--g1) padding-box,var(--g2) padding-box,var(--g3) padding-box,var(--g4) padding-box,var(--g5) padding-box,var(--g6) padding-box,var(--g7) padding-box,var(--gbase) padding-box;
-  mask-image:linear-gradient(black,black),radial-gradient(ellipse at 50% 50%,black 40%,transparent 65%),radial-gradient(ellipse at 66% 66%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 66% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 66%,black 5%,transparent 40%),conic-gradient(from var(--cursor-angle) at center,transparent 5%,black 15%,black 85%,transparent 95%);
-  -webkit-mask-image:linear-gradient(black,black),radial-gradient(ellipse at 50% 50%,black 40%,transparent 65%),radial-gradient(ellipse at 66% 66%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 66% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 66%,black 5%,transparent 40%),conic-gradient(from var(--cursor-angle) at center,transparent 5%,black 15%,black 85%,transparent 95%);
-  mask-composite:subtract,add,add,add,add,add;
-  -webkit-mask-composite:source-out,source-over,source-over,source-over,source-over,source-over;
-  opacity:calc(var(--glow-fill) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
-  mix-blend-mode:soft-light;
-}
-.glow-card>.edge-light{
-  inset:calc(var(--glow-pad) * -1);pointer-events:none;z-index:1;
-  mask-image:conic-gradient(from var(--cursor-angle) at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%);
-  -webkit-mask-image:conic-gradient(from var(--cursor-angle) at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%);
-  opacity:calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)));
-  mix-blend-mode:plus-lighter;
-}
-.glow-card>.edge-light::before{
-  content:"";position:absolute;inset:var(--glow-pad);border-radius:inherit;
-  box-shadow:inset 0 0 0 1px var(--glow-color),inset 0 0 1px 0 var(--glow-color-60),inset 0 0 3px 0 var(--glow-color-50),inset 0 0 6px 0 var(--glow-color-40),inset 0 0 15px 0 var(--glow-color-30),inset 0 0 25px 2px var(--glow-color-20),inset 0 0 50px 2px var(--glow-color-10),0 0 1px 0 var(--glow-color-60),0 0 3px 0 var(--glow-color-50),0 0 6px 0 var(--glow-color-40),0 0 15px 0 var(--glow-color-30),0 0 25px 2px var(--glow-color-20),0 0 50px 2px var(--glow-color-10);
-}
+  mask-image:linear-gradient(black,black),radial-gradient(ellipse at 50% 50%,black 40%,transparent 65%),radial-gradient(ellipse at 66% 66%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 66% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 66%,black 5%,transparent 40%);
+  -webkit-mask-image:linear-gradient(black,black),radial-gradient(ellipse at 50% 50%,black 40%,transparent 65%),radial-gradient(ellipse at 66% 66%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 66% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 66%,black 5%,transparent 40%);
+  mask-composite:subtract,add,add,add,add;
+  -webkit-mask-composite:source-out,source-over,source-over,source-over,source-over}
+/* 3 · the travelling hairline and its glow (the original edge-light) */
+.glow-fx.ring .glow-rot{
+  mask-image:conic-gradient(from 0deg at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%);
+  -webkit-mask-image:conic-gradient(from 0deg at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%);
+  mix-blend-mode:plus-lighter}
+.glow-fx.ring .glow-fill{
+  box-shadow:inset 0 0 0 1px var(--glow-color),inset 0 0 1px 0 var(--glow-color-60),inset 0 0 3px 0 var(--glow-color-50),inset 0 0 6px 0 var(--glow-color-40),inset 0 0 15px 0 var(--glow-color-30),inset 0 0 25px 2px var(--glow-color-20),inset 0 0 50px 2px var(--glow-color-10),0 0 1px 0 var(--glow-color-60),0 0 3px 0 var(--glow-color-50),0 0 6px 0 var(--glow-color-40),0 0 15px 0 var(--glow-color-30),0 0 25px 2px var(--glow-color-20),0 0 50px 2px var(--glow-color-10)}
+@media (prefers-reduced-motion:reduce){.glow-rot,.glow-fill{transition:none}}
 .glow-inner{display:flex;flex-direction:column;position:relative;z-index:1}
 
 /* ============================================================
@@ -895,7 +903,7 @@ footer{padding-block:var(--s6);border-top:1px solid var(--line);background:rgba(
 .pass-glow .card-3d{transform:rotateX(4deg) rotateY(-8deg)}
 .pass-note{font-size:var(--t-sm);color:var(--ink-3);margin:var(--s3) 0 0;text-align:center}
 .claim-shell{max-width:none;margin:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
-.claim-shell.glow-card{background:var(--glow-bg);border:1px solid var(--line-2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.claim-shell.glow-card{background:var(--glow-bg);border:1px solid var(--line-2)}
 .claim-shell>.glow-inner{padding:var(--s6)}
 @media (max-width:640px){.claim-shell>.glow-inner{padding:var(--s4) var(--s3)}}
 
@@ -1420,8 +1428,10 @@ h1{animation:headRise 1s var(--ease) both}
     var idle = gsap.timeline({ repeat:-1, yoyo:true, defaults:{ ease:"sine.inOut" } })
       .to(star, { rotationY:-2, rotationX:7, duration:3.2 })
       .to(star, { rotationY:-13, rotationX:1, duration:3.6 });
-    var idleTimer;
-    function held(){ idle.pause(); clearTimeout(idleTimer); idleTimer = setTimeout(function(){ idle.resume(); }, 2200); }
+    var idleTimer, onScreen = true;
+    function held(){ idle.pause(); clearTimeout(idleTimer); idleTimer = setTimeout(function(){ if (onScreen) idle.resume(); }, 2200); }
+    /* v4.7: the float ran while the card was off screen, which is most of the page */
+    if ("IntersectionObserver" in window) new IntersectionObserver(function(en){ onScreen = en[0].isIntersecting; if (onScreen) idle.resume(); else idle.pause(); }, { rootMargin:"60px" }).observe(star);
     if (fine){
       window.addEventListener("pointermove", function(e){
         held();
@@ -1797,14 +1807,16 @@ h1{animation:headRise 1s var(--ease) both}
     el.style.color = color;                       /* the solid fallback, and what JS-off shows */
     el.style.backgroundImage = "linear-gradient(" + spread + "deg, " + color + " 0%, " + color + " 35%, " + shine + " 50%, " + color + " 65%, " + color + " 100%)";
 
-    var elapsed = 0, last = null, paused = false, raf = 0;
+    var elapsed = 0, last = null, paused = false, raf = 0, offscreen = false;
     function setProgress(p){ el.style.backgroundPosition = (150 - p * 2) + "% center"; }
     setProgress(dir === 1 ? 0 : 100);
     if (reduced || off) return;
+    /* v4.7: a shine nobody can see still repainted the headline every frame, from the form */
+    if ("IntersectionObserver" in window) new IntersectionObserver(function(en){ offscreen = !en[0].isIntersecting; if (offscreen) last = null; }).observe(el);
 
     function frame(t){
       raf = requestAnimationFrame(frame);
-      if (paused){ last = null; return; }
+      if (paused || offscreen){ last = null; return; }
       if (last === null){ last = t; return; }
       elapsed += t - last; last = t;
       var cycle = speed + delay, p;
@@ -1839,50 +1851,70 @@ h1{animation:headRise 1s var(--ease) both}
   });
 })();
 
-  /* ---------------- BORDER GLOW ---------------- */
+  /* ---------------- BORDER GLOW · v4.7, transform-only, direct writes ---------------- */
   (function(){
     var eOut=function(x){return 1-Math.pow(1-x,3);}, eIn=function(x){return x*x*x;};
     function animate(o){ var t0=performance.now()+(o.delay||0);
       function tick(){ var t=Math.min((performance.now()-t0)/o.duration,1); o.onUpdate((o.start||0)+((o.end===undefined?100:o.end)-(o.start||0))*(o.ease||eOut)(t)); if(t<1) requestAnimationFrame(tick); else if(o.onEnd) o.onEnd(); }
       setTimeout(function(){ requestAnimationFrame(tick); }, o.delay||0); }
-    function sweep(card){ if(card.classList.contains("sweep-active")) return; var a0=110,a1=465, idle=parseFloat(card.dataset.glowIdle||"0");
-      card.classList.add("sweep-active"); card.style.setProperty("--cursor-angle",a0+"deg");
-      animate({duration:500,onUpdate:function(v){card.style.setProperty("--edge-proximity",v);}});
-      animate({ease:eIn,duration:1500,end:50,onUpdate:function(v){card.style.setProperty("--cursor-angle",((a1-a0)*(v/100)+a0)+"deg");}});
-      animate({ease:eOut,delay:1500,duration:2250,start:50,end:100,onUpdate:function(v){card.style.setProperty("--cursor-angle",((a1-a0)*(v/100)+a0)+"deg");}});
-      animate({ease:eIn,delay:2500,duration:1500,start:100,end:idle,onUpdate:function(v){card.style.setProperty("--edge-proximity",v);},onEnd:function(){card.classList.remove("sweep-active");card.style.setProperty("--edge-proximity",idle);}}); }
-    document.querySelectorAll(".glow-card").forEach(function(card){
-      card.addEventListener("pointermove",function(e){ var r=card.getBoundingClientRect(); var x=e.clientX-r.left,y=e.clientY-r.top,cx=r.width/2,cy=r.height/2,dx=x-cx,dy=y-cy;
-        var kx=dx?cx/Math.abs(dx):Infinity, ky=dy?cy/Math.abs(dy):Infinity; var edge=Math.min(Math.max(1/Math.min(kx,ky),0),1);
-        var deg=(dx||dy)?Math.atan2(dy,dx)*180/Math.PI+90:0; if(deg<0) deg+=360;
-        card.style.setProperty("--edge-proximity",(edge*100).toFixed(3)); card.style.setProperty("--cursor-angle",deg.toFixed(3)+"deg"); },{passive:true});
+    var clamp=function(v){ return Math.max(0,Math.min(1,v)); };
+    /* three rotating squares replace the edge-light span. Each carries a static conic mask and a
+       card-shaped fill counter-rotated inside it. The script writes transform and opacity on these
+       six elements only; the card's own style is never touched, so nothing else re-styles. */
+    function build(card){
+      var old = card.querySelector(":scope > .edge-light"); if (!old || card.__g) return card.__g || null;
+      var cs = getComputedStyle(card);
+      var g = { deg:45, edge:0, idle:0, sweeping:false, layers:[],
+                edgeS: parseFloat(cs.getPropertyValue("--glow-edge"))||30, fillK: parseFloat(cs.getPropertyValue("--glow-fill"))||.42, pad: parseFloat(cs.getPropertyValue("--glow-pad"))||40 };
+      ["cone","spot","ring"].forEach(function(kind){
+        var fx=document.createElement("span"); fx.className="glow-fx "+kind; fx.setAttribute("aria-hidden","true");
+        var rot=document.createElement("span"); rot.className="glow-rot"; var fill=document.createElement("span"); fill.className="glow-fill";
+        rot.appendChild(fill); fx.appendChild(rot); card.insertBefore(fx, old); g.layers.push({ rot:rot, fill:fill, kind:kind }); });
+      old.remove();
+      function size(){ var w=card.clientWidth, h=card.clientHeight, d=Math.ceil(Math.hypot(w,h))+2*(g.pad+60);
+        g.layers.forEach(function(L){ L.rot.style.width=L.rot.style.height=d+"px"; L.rot.style.margin=(-d/2)+"px 0 0 "+(-d/2)+"px";
+          L.fill.style.width=w+"px"; L.fill.style.height=h+"px"; L.fill.style.margin=(-h/2)+"px 0 0 "+(-w/2)+"px"; }); }
+      size(); if ("ResizeObserver" in window) new ResizeObserver(size).observe(card);
+      g.apply = function(){ var cs2=g.edgeS+20, c=clamp((g.edge-cs2)/(100-cs2)), r=clamp((g.edge-g.edgeS)/(100-g.edgeS));
+        var ops={ cone:c, spot:g.fillK*c, ring:r }, ra="rotate("+g.deg.toFixed(2)+"deg)", rb="rotate("+(-g.deg).toFixed(2)+"deg)";
+        g.layers.forEach(function(L){ L.rot.style.transform=ra; L.fill.style.transform=rb; L.fill.style.opacity=ops[L.kind].toFixed(3); }); };
+      g.apply(); card.__g = g; return g;
+    }
+    function sweep(card){ var g=card.__g; if(!g||g.sweeping) return; var a0=110,a1=465; g.sweeping=true; card.classList.add("sweep-active"); g.deg=a0; g.apply();
+      animate({duration:500,onUpdate:function(v){ g.edge=v; g.apply(); }});
+      animate({ease:eIn,duration:1500,end:50,onUpdate:function(v){ g.deg=(a1-a0)*(v/100)+a0; g.apply(); }});
+      animate({ease:eOut,delay:1500,duration:2250,start:50,end:100,onUpdate:function(v){ g.deg=(a1-a0)*(v/100)+a0; g.apply(); }});
+      animate({ease:eIn,delay:2500,duration:1500,start:100,end:g.idle,onUpdate:function(v){ g.edge=v; g.apply(); },
+               onEnd:function(){ g.sweeping=false; card.classList.remove("sweep-active"); g.edge=g.idle; g.apply(); }}); }
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".glow-card"));
+    cards.forEach(function(card){
+      var g = build(card); if (!g) return;
+      if (fine){
+        var pend=null;
+        function flush(){ var e=pend; pend=null; if(!e||g.sweeping) return; var r=card.getBoundingClientRect(); var x=e.clientX-r.left,y=e.clientY-r.top,cx=r.width/2,cy=r.height/2,dx=x-cx,dy=y-cy;
+          var kx=dx?cx/Math.abs(dx):Infinity, ky=dy?cy/Math.abs(dy):Infinity; var edge=Math.round(clamp(1/Math.min(kx,ky))*100);
+          var deg=(dx||dy)?Math.atan2(dy,dx)*180/Math.PI+90:0; if(deg<0) deg+=360; deg=Math.round(deg);
+          if (deg!==g.deg || edge!==g.edge){ g.deg=deg; g.edge=edge; g.apply(); } }
+        card.addEventListener("pointermove", function(e){ if(!pend) requestAnimationFrame(flush); pend=e; }, {passive:true});
+        card.addEventListener("pointerleave", function(){ pend=null; if(!g.sweeping){ g.edge=g.idle; g.apply(); } });
+      }
       if (reduced || !card.hasAttribute("data-glow-sweep")) return;
       /* the sweep runs when the card scrolls into view, on every pointer type */
       if ("IntersectionObserver" in window){ var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ sweep(card); io.unobserve(card); } }); },{threshold:.4}); io.observe(card); }
       else sweep(card);
     });
-  })();
-
-  /* touch has no hover to light a card, so on a phone the edge light orbits the card on its own
-     and breathes, after the intro sweep. Jordan 2026-08-28: the glow "isn't registering on mobile
-     how it is on desktop." Transforms of two custom properties only, paused off screen. */
-  (function(){
-    if (fine || reduced) return;
-    var cards = Array.from(document.querySelectorAll(".glow-card")); if (!cards.length) return;
-    cards.forEach(function(c){ c.classList.add("has-idle"); c.dataset.glowIdle = "58"; c.style.setProperty("--edge-proximity", 58); });
-    var live = [];
-    var io = new IntersectionObserver(function(en){ en.forEach(function(x){ var i = live.indexOf(x.target); if (x.isIntersecting && i < 0) live.push(x.target); if (!x.isIntersecting && i > -1) live.splice(i, 1); }); }, { rootMargin:"80px" });
-    cards.forEach(function(c){ io.observe(c); });
-    var t0 = performance.now();
-    var n = 0;
-    (function tick(now){
-      requestAnimationFrame(tick);
-      if ((n++ % 4) !== 0) return;   /* 15 fps: every update re-rasterises two conic masks, and 60 a second stuttered a phone */
-      var t = (now - t0) / 1000;
-      live.forEach(function(c){ if (c.classList.contains("sweep-active")) return;
-        c.style.setProperty("--cursor-angle", ((t * 36) % 360).toFixed(1) + "deg");
-        c.style.setProperty("--edge-proximity", (58 + 12 * Math.sin(t * 1.1)).toFixed(1)); });
-    })(t0);
+    /* touch has no hover to light a card, so on a phone the ring orbits on its own and breathes after
+       the intro sweep. Jordan 2026-08-28: the glow "isn't registering on mobile how it is on desktop."
+       Two transforms and an opacity per layer, on screen only. */
+    if (!fine && !reduced && cards.length){
+      cards.forEach(function(c){ if(c.__g){ c.__g.idle=58; c.__g.edge=58; c.__g.apply(); c.classList.add("has-idle"); } });
+      var live = [];
+      var vio = new IntersectionObserver(function(en){ en.forEach(function(x){ var i=live.indexOf(x.target); if(x.isIntersecting&&i<0) live.push(x.target); if(!x.isIntersecting&&i>-1) live.splice(i,1); }); }, { rootMargin:"80px" });
+      cards.forEach(function(c){ vio.observe(c); });
+      var t0 = performance.now(), n = 0;
+      (function tick(now){ requestAnimationFrame(tick); if ((n++ % 2) !== 0) return; var t=(now-t0)/1000;
+        live.forEach(function(c){ var g=c.__g; if(!g||g.sweeping) return; g.deg=(t*36)%360; g.edge=58+12*Math.sin(t*1.1); g.apply(); }); })(t0);
+    }
   })();
 
 })();
@@ -2002,7 +2034,7 @@ h1{animation:headRise 1s var(--ease) both}
       return { f:f, t:t, w:w, h:h }; }
     var A, B, T, W=0, H=0, TW=48, TH=27, thumb=new Uint8Array(TW*TH*4);
     function size(){
-      var r=root.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1, r.width<r.height ? 1 : 1.25);
+      var r=root.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1, r.width<r.height ? .75 : 1);  /* v4.7: a soft field upscales invisibly */
       var w=Math.max(2,Math.round(r.width*dpr)), h=Math.max(2,Math.round(r.height*dpr));
       if (w===W && h===H) return; W=w; H=h; gl.width=w; gl.height=h; ui.width=w; ui.height=h;
       if (A){ [A,B,T].forEach(function(x){ g.deleteTexture(x.t); g.deleteFramebuffer(x.f); }); }
@@ -2081,7 +2113,7 @@ h1{animation:headRise 1s var(--ease) both}
       if (P.labels>0) drawUI();
       frame++;
     }
-    function loop(now){ if(!running) return; draw(now); raf=requestAnimationFrame(loop); }
+    var skip=0; function loop(now){ if(!running) return; raf=requestAnimationFrame(loop); if(!fine && (skip++%3)) return; draw(now); }  /* v4.7: 20 a second on a phone, it is a calm field */
     function start(){ if (running || reduced) return; running=true; raf=requestAnimationFrame(loop); }
     function stop(){ running=false; cancelAnimationFrame(raf); }
     if (reduced){ draw(performance.now()); draw(performance.now()+16); }
@@ -2172,9 +2204,9 @@ h1{animation:headRise 1s var(--ease) both}
     "void main(){vec2 uv=vUv;float asp=uRes.x/uRes.y;vec2 a=vec2(asp,1.);\n" +
     " vec2 puv=uv+(uMouse-.5)*uPara*.02;\n" +
     " vec3 base=baseBlur(puv,band(uv));\n" +
-    " float fg=fbm(uv*a*2.2+vec2(uTime*.05,-uTime*.03))*.6+fbm(uv*a*5.+vec2(-uTime*.04,uTime*.02))*.4;\n" +
-    " base+=uGold*uFog*.28*smoothstep(.35,.85,fg);\n" +
+    " if(uFog>0.){float fg=fbm(uv*a*2.2+vec2(uTime*.05,-uTime*.03))*.6+fbm(uv*a*5.+vec2(-uTime*.04,uTime*.02))*.4;base+=uGold*uFog*.28*smoothstep(.35,.85,fg);}\n" +
     " vec2 uvA=uv*a;vec2 cA=uMouse*a;float R=uRadius;float d=distance(uvA,cA);\n" +
+    " if(d>R+.01){o=vec4(mix(uGround,base,.96),1.);return;}\n" +
     " vec2 luvA=fisheye(uvA,cA,R);vec2 luv=luvA/a;\n" +
     " float warp=fbm(luv*a*6.+uTime*.08)-.5;luv+=warp*.002;\n" +
     " float ang=atan(luvA.y-cA.y,luvA.x-cA.x);\n" +
@@ -2243,7 +2275,7 @@ h1{animation:headRise 1s var(--ease) both}
 
     var W=0,H=0;
     function size(){
-      var r=root.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1, r.width<r.height ? 1 : 1.25);
+      var r=root.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1, r.width<r.height ? 1 : 1);  /* v4.7: 1.25 cost a quarter more pixels and read the same */
       var w=Math.max(2,Math.round(r.width*dpr)), h=Math.max(2,Math.round(r.height*dpr));
       if (w===W && h===H) return; W=w; H=h; gl.width=w; gl.height=h; ui.width=w; ui.height=h;
     }
@@ -2351,7 +2383,7 @@ h1{animation:headRise 1s var(--ease) both}
       if (P.labels>0) drawUI(now, mouse[0], mouse[1]);
       frame++;
     }
-    function loop(now){ if(!running) return; draw(now); raf=requestAnimationFrame(loop); }
+    var skip=0; function loop(now){ if(!running) return; raf=requestAnimationFrame(loop); if(!fine && (skip++&1)) return; draw(now); }  /* v4.7: 30 a second on a phone */
     function start(){ if (running) return; running=true; raf=requestAnimationFrame(loop); }
     if (reduced){ var tries=0; (function once(){ if (ready<2 && tries++<200) return void setTimeout(once,50); draw(performance.now()); draw(performance.now()+16); })(); }
     else if ("IntersectionObserver" in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? start() : stop(); }); }, { rootMargin:"120px" }).observe(root); }
